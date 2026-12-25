@@ -48,15 +48,13 @@
       "name": "@memolib6/mcp",
       "version": "0.0.0",
       "bin": {
-        "memolib6-mcp": "./src/main.ts",
-      },
-      "dependencies": {
-        "@modelcontextprotocol/server": "^2.6.0",
-        "@supabase/supabase-js": "^2.121.0",
-        "zod": "^4.6.7",
+        "memolib6-mcp": "./dist/main.js",
       },
       "devDependencies": {
         "@modelcontextprotocol/client": "^2.6.0",
+        "@modelcontextprotocol/server": "^2.6.0",
+        "@supabase/supabase-js": "^2.121.0",
+        "zod": "^4.6.7",
       },
     },
     "packages/ui": {

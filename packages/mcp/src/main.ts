@@ -1,4 +1,3 @@
-#!/usr/bin/env bun
 // Entry point: serves the tools to one MCP client over standard input and
 // output. Standard output carries the protocol, so anything meant for a
 // person goes to standard error.

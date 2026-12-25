@@ -1,21 +1,26 @@
 {
   "name": "@memolib6/mcp",
   "version": "0.0.0",
+  "description": "MCP server that lets an AI agent read a memolib6 library",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "bin": {
-    "memolib6-mcp": "./src/main.ts"
+    "memolib6-mcp": "./dist/main.js"
   },
+  "files": [
+    "dist",
+    "README.md"
+  ],
   "scripts": {
     "start": "bun src/main.ts",
+    "build": "bun build src/main.ts --target=node --outfile=dist/main.js --banner='#!/usr/bin/env node'",
     "typecheck": "tsc --noEmit"
   },
-  "dependencies": {
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.6.0",
     "@modelcontextprotocol/server": "^2.6.0",
     "@supabase/supabase-js": "^2.121.0",
     "zod": "^4.6.7"
-  },
-  "devDependencies": {
-    "@modelcontextprotocol/client": "^2.6.0"
   }
 }

@@ -34,13 +34,22 @@ const OWNER = { email: "owner@example.com", password: "local-dev-password" };
 const OTHER = { email: `mcp-${Date.now()}@example.com`, password: "a-long-enough-password" };
 const SECRET_WORD = `zyxquorn${Date.now()}`;
 
+// The source under Bun, unless told to test a built form of the server:
+// MEMOLIB6_MCP_SERVER="node packages/mcp/dist/main.js", or a `docker run -i`
+// line that passes the four MEMOLIB6_* variables through with `-e`.
+const [COMMAND, ...ARGS] = process.env.MEMOLIB6_MCP_SERVER?.split(" ").filter(Boolean) ?? [
+  process.execPath,
+  join(import.meta.dir, "../src/main.ts"),
+];
+
 /** Starts the server as one account and connects a client to it. */
 async function serveAs(account: { email: string; password: string }): Promise<Client> {
   const client = new Client({ name: "integration-test", version: "0" });
   await client.connect(
     new StdioClientTransport({
-      command: process.execPath,
-      args: [join(import.meta.dir, "../src/main.ts")],
+      command: COMMAND!,
+      args: ARGS,
+      cwd: repoRoot,
       env: {
         PATH: process.env.PATH ?? "",
         MEMOLIB6_URL: URL,

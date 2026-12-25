@@ -66,6 +66,21 @@ Most clients take a block like this in their configuration:
 The server signs in when the first tool is called. A wrong password or
 address comes back as that tool's error.
 
+## Packaged forms
+
+The server is not published yet. It can be built in the two forms it will be
+published in:
+
+- **npm package:** `bun run build` in this directory writes `dist/main.js`,
+  one file that runs under Node; `bun pm pack` makes the tarball.
+- **Container image:** from the repository root,
+  `docker build -f packages/mcp/Dockerfile -t memolib6-mcp .`. A client
+  starts it with `docker run -i --rm` and the four variables passed through
+  with `-e`. To reach a stack on the same machine the container needs the
+  host's network (`--network host`).
+
+The "MCP server packages" workflow builds both when started by hand.
+
 ## Layout
 
 - `src/library.ts`: the read operations, as plain functions over a signed-in
@@ -86,3 +101,5 @@ address comes back as that tool's error.
   It needs the local stack running with the demo seed
   (`bun run db:start`), and reads the publishable key from the repository's
   `.env` unless `MEMOLIB6_PUBLISHABLE_KEY` is set.
+  Set `MEMOLIB6_MCP_SERVER` to a command line to test a built form instead
+  of the source, for example `node packages/mcp/dist/main.js`.

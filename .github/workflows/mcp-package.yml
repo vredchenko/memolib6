@@ -1,0 +1,54 @@
+name: MCP server packages
+
+# Builds the MCP server in the two forms it will be distributed in: an npm
+# package and a container image. Nothing is published: the package is marked
+# private and the image is not pushed.
+#
+# Off for now: it runs only when started by hand from the Actions tab.
+# Publishing, and a trigger on releases, come with versioning (see TODO.md).
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  npm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.5.0"
+      - run: bun install --frozen-lockfile
+      - run: bun run build
+        working-directory: packages/mcp
+      # The bundle must start under Node, which is what `npx` will run it
+      # with. With no configuration it says what is missing and exits 1.
+      - name: Check the bundle starts under Node
+        working-directory: packages/mcp
+        run: |
+          if node dist/main.js 2> err.txt; then
+            echo "::error::expected a non-zero exit without configuration"; exit 1
+          fi
+          grep -q "Not set: MEMOLIB6_URL" err.txt
+      - run: bun pm pack --destination "$RUNNER_TEMP/npm"
+        working-directory: packages/mcp
+      - uses: actions/upload-artifact@v4
+        with:
+          name: memolib6-mcp-npm
+          path: ${{ runner.temp }}/npm/*.tgz
+          if-no-files-found: error
+
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f packages/mcp/Dockerfile -t memolib6-mcp:build-check .
+      - name: Check the image starts
+        run: |
+          if docker run --rm memolib6-mcp:build-check 2> err.txt; then
+            echo "::error::expected a non-zero exit without configuration"; exit 1
+          fi
+          grep -q "Not set: MEMOLIB6_URL" err.txt
