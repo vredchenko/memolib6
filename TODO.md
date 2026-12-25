@@ -42,8 +42,8 @@ owner; sign-ups off.
 - [x] `.env.example`, `.gitignore`, README with what this is and how to run it
 - [x] Logo and favicon: keep the blue four-spines "library" icon from
       memolib v1 (a stock Lucide icon) for now
-- [ ] CI skeleton on GitHub Actions: lint and database tests written, not
-      yet run on GitHub; typecheck and unit tests join in 1.5
+- [x] CI on GitHub Actions: lint, typecheck, unit tests and the build; the
+      database built from scratch with its tests
 
 ### 1.2 Schema
 
@@ -158,7 +158,8 @@ transaction, with the caller's rights.
 - [ ] Not covered by a test: dragging a folder onto a folder, the note-card
       context menu, keyboard shortcuts, bulk actions in All attachments,
       renaming an attachment, the tag editor panel
-- [ ] Browser tests are not run in CI yet; they need the full stack
+- [ ] Browser tests are not run in CI; postponed until after stage 3
+      ([ADR 0008](docs/decisions/0008-browser-tests-out-of-pull-request-ci.md))
 - [ ] Carried over from v1 as they were, to decide in stage 2: the app still
       calls itself "memolib"; Settings has a mock Sync tab and a disabled
       Import / Export tab; the status bar counts the two system tags
@@ -178,8 +179,9 @@ transaction, with the caller's rights.
       browser tests in Chromium
 - [ ] Tested on rootless Podman only; try Docker
 - [ ] Test from a real clone once the repository has commits
-- [ ] Not in CI: a job that builds the stack and runs the browser tests
-      against it
+- [ ] Not in CI: a job that builds the stack and checks it serves the app;
+      postponed until after stage 3
+      ([ADR 0008](docs/decisions/0008-browser-tests-out-of-pull-request-ci.md))
 - [ ] The web image is built locally; publish it so no build is needed
 
 ## Stage 2: presentable and feature-complete
@@ -214,8 +216,12 @@ transaction, with the caller's rights.
   - [ ] English only: stemming and stop words are English
   - [ ] Results keep the list's sort order; there is no "best match" order
   - [ ] Attachment names and contents are not searched
-- [ ] **CI hardening.** Migrations applied from scratch, generated-type drift
-      check, and policy tests on every pull request.
+- [x] **CI hardening.** On every pull request the database is built from
+      the migrations from scratch, the database tests run (policies
+      included), and the generated types are regenerated and compared with
+      the committed file. Browser tests and the quick-start stack are left
+      out of CI for now; see "After stage 3"
+      ([ADR 0008](docs/decisions/0008-browser-tests-out-of-pull-request-ci.md)).
 - [ ] **Agent interface.** Supabase MCP server, read-only and scoped to the
       project, with the agent acting as a user so the same policies apply.
 - [ ] **Eval.** A fixed set of questions about a corpus, answered by an agent
@@ -229,6 +235,18 @@ transaction, with the caller's rights.
 - [ ] Memo version history
 - [ ] Import and export (Markdown folders, Joplin)
 - [ ] Asset metadata: word counts, image dimensions, PDF page counts
+
+## After stage 3
+
+Postponed until the UI has settled
+([ADR 0008](docs/decisions/0008-browser-tests-out-of-pull-request-ci.md)).
+
+- [ ] Browser tests in CI: only when `apps/web`, `packages/ui`, `supabase` or
+      `tests/e2e` change; Chromium on pull requests, Firefox and the visual
+      checks nightly or on `main`; against the Supabase CLI stack
+- [ ] Quick-start stack in CI: a separate job, weekly and when `quickstart/`
+      changes, that builds the stack and checks the app answers and a login
+      succeeds
 
 ## Open questions
 
