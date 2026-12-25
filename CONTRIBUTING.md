@@ -72,7 +72,8 @@ The schema is the set of files in `supabase/migrations/`, applied in order.
    new one.
 3. `bun run db:reset` to apply everything from scratch.
 4. Add or update tests in `supabase/tests/` and run `bun run db:test`.
-5. `bun run db:types` if tables or functions changed.
+5. `bun run db:types` if tables or functions changed, and commit the result.
+   CI regenerates the file and fails if it differs from the committed one.
 
 Rules the schema follows:
 
@@ -156,7 +157,12 @@ after a reset and answers 544 until it can.
   `test: …`, `chore: …`.
 - One logical change per pull request. Say what changed and how you checked
   it.
-- CI must pass: lint, and the database built from scratch with its tests.
+- CI must pass: lint, typecheck, unit tests and the build; the story
+  accessibility checks; and the database built from scratch, with its tests
+  and the generated-types check. Browser tests are not run in CI
+  ([ADR 0008](docs/decisions/0008-browser-tests-out-of-pull-request-ci.md)):
+  run `bun run e2e` yourself before opening a pull request that touches the
+  app.
 
 ## What not to commit
 
