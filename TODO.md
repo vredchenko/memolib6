@@ -222,8 +222,11 @@ transaction, with the caller's rights.
       the committed file. Browser tests and the quick-start stack are left
       out of CI for now; see "After stage 3"
       ([ADR 0008](docs/decisions/0008-browser-tests-out-of-pull-request-ci.md)).
-- [ ] **Agent interface.** Supabase MCP server, read-only and scoped to the
-      project, with the agent acting as a user so the same policies apply.
+- [ ] **Agent interface, read-only.** memolib6's own MCP server in
+      `packages/mcp`: a local process that signs in as a user and reaches the
+      library through `supabase-js`, so the same policies apply to the agent.
+      Tools to search, read a memo, list a folder and list tags
+      ([ADR 0009](docs/decisions/0009-mcp-server-acts-as-a-user.md)).
 - [ ] **Eval.** A fixed set of questions about a corpus, answered by an agent
       with and without the tools, scored and reported.
 
@@ -235,6 +238,10 @@ transaction, with the caller's rights.
 - [ ] Memo version history
 - [ ] Import and export (Markdown folders, Joplin)
 - [ ] Asset metadata: word counts, image dimensions, PDF page counts
+- [ ] Agent interface, writing: MCP tools to create and edit memos, tag,
+      move and trash, offered only when turned on by a setting; decide
+      whether read-only is also enforced in Postgres
+      ([ADR 0009](docs/decisions/0009-mcp-server-acts-as-a-user.md))
 
 ## After stage 3
 
