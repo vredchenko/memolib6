@@ -231,8 +231,15 @@ transaction, with the caller's rights.
   - [ ] Every tool but `read_memo` loads the whole tree with `hydrate()`;
         fine for a personal library, wasteful for a large one
   - [ ] Attachments are named, not served; the Trash is not reachable
-  - [ ] Run from a clone with Bun; not published as a package
+  - [ ] Not published. A workflow builds it as an npm package and as a
+        container image, by hand only and pushing nothing; publish both, and
+        build on each release, once versioning is in place
+        ([ADR 0010](docs/decisions/0010-one-library-of-operations-several-front-ends.md))
   - [ ] Not tried against the quick-start stack
+- [ ] **Versioning and releases.** There are none yet: no tags, no
+      releases, no changelog, and the packages say 0.0.0. One semantic
+      version for everything together (web app, UI library, MCP server and,
+      later, the command-line client), with a release per version.
 - [ ] **Eval.** A fixed set of questions about a corpus, answered by an agent
       with and without the tools, scored and reported.
 
@@ -242,7 +249,12 @@ transaction, with the caller's rights.
 - [ ] Semantic search with `pgvector`
 - [ ] Live updates across tabs and devices with Realtime
 - [ ] Memo version history
-- [ ] Import and export (Markdown folders, Joplin)
+- [ ] Command-line client: a second front end over the operations the MCP
+      server uses, moved to a shared package at that point; the home for
+      import, export and converting a memo to HTML or PDF
+      ([ADR 0010](docs/decisions/0010-one-library-of-operations-several-front-ends.md))
+- [ ] Import and export (Markdown folders, Joplin), in the command-line
+      client
 - [ ] Asset metadata: word counts, image dimensions, PDF page counts
 - [ ] Agent interface, writing: MCP tools to create and edit memos, tag,
       move and trash, offered only when turned on by a setting; decide
