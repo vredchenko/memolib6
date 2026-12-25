@@ -37,10 +37,12 @@ own private library. The plan is in [TODO.md](TODO.md).
 ```
 apps/web/        the single-page app
 packages/ui/     UI component library, with its Storybook
+packages/mcp/    MCP server: lets an AI agent read a library
 supabase/        config, migrations, seed data, database tests
 quickstart/      compose stack for trying the app
 tests/e2e/       browser tests
 docs/decisions/  architecture decision records
+scripts/         the version command, and creating an account
 ```
 
 ## Try it

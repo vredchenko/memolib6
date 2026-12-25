@@ -26,7 +26,9 @@ playwright/.cache/
 .vscode/
 .idea/
 *.swp
-.claude/
+# Agent skills are kept in .agents/skills; .claude/skills is a link to them.
+.claude/*
+!.claude/skills
 
 # Playwright
 tests/e2e/.auth/

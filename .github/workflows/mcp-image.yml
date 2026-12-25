@@ -1,0 +1,27 @@
+name: MCP server image
+
+# Builds the MCP server's container image and checks it starts. The image is
+# not pushed anywhere.
+#
+# Off for now: it runs only when started by hand from the Actions tab.
+# Pushing to a registry, and a trigger on releases, are still to set up (see
+# TODO.md). The server's npm package is built by the release workflow.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f packages/mcp/Dockerfile -t memolib6-mcp:build-check .
+      - name: Check the image starts and reports the project version
+        run: |
+          want="$(sed -n 's/^  "version": "\(.*\)",$/\1/p' package.json | head -1)"
+          got="$(docker run --rm memolib6-mcp:build-check --version)"
+          echo "image --version: $got"
+          [ "$got" = "$want" ]

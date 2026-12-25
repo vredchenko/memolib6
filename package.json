@@ -1,5 +1,6 @@
 {
   "name": "memolib6",
+  "version": "0.0.0",
   "private": true,
   "type": "module",
   "workspaces": [
@@ -19,11 +20,13 @@
     "db:test": "supabase test db",
     "db:types": "supabase gen types typescript --local > apps/web/src/api/database.types.ts",
     "owner:create": "bun scripts/create-owner.ts",
+    "version": "bun scripts/version.ts",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
     "format": "biome format --write .",
     "typecheck": "bun --filter '*' typecheck",
     "test": "bun test",
+    "test:mcp": "bun test ./packages/mcp/tests/server.integration.ts",
     "e2e": "playwright test",
     "postinstall": "lefthook install"
   },

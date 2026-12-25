@@ -222,11 +222,32 @@ transaction, with the caller's rights.
       the committed file. Browser tests and the quick-start stack are left
       out of CI for now; see "After stage 3"
       ([ADR 0008](docs/decisions/0008-browser-tests-out-of-pull-request-ci.md)).
-- [ ] **Agent interface, read-only.** memolib6's own MCP server in
+- [x] **Agent interface, read-only.** memolib6's own MCP server in
       `packages/mcp`: a local process that signs in as a user and reaches the
       library through `supabase-js`, so the same policies apply to the agent.
-      Tools to search, read a memo, list a folder and list tags
+      Tools to search, read a memo, list a folder, list tags and list the
+      memos under a tag. CI runs it as two accounts against the stack
       ([ADR 0009](docs/decisions/0009-mcp-server-acts-as-a-user.md)).
+  - [ ] Every tool but `read_memo` loads the whole tree with `hydrate()`;
+        fine for a personal library, wasteful for a large one
+  - [ ] Attachments are named, not served; the Trash is not reachable
+  - [ ] Not published. The release workflow builds its npm package and
+        attaches it to the GitHub release; a second workflow builds its
+        container image, by hand only. Publishing to npm and pushing the
+        image are still to set up
+        ([ADR 0010](docs/decisions/0010-one-library-of-operations-several-front-ends.md))
+  - [ ] Not tried against the quick-start stack
+- [x] **Versioning and releases.** One semantic version for everything
+      together (web app, UI library, MCP server and, later, the command-line
+      client), in every manifest; `bun run version` checks and changes it. A
+      `vX.Y.Z` tag publishes a GitHub release with the CHANGELOG.md section
+      as its notes and the MCP server's npm package attached
+      ([docs/releasing.md](docs/releasing.md)).
+  - [ ] No release has been cut; the manifests say 0.0.0 and the first will
+        be 0.1.0
+  - [ ] A release pushes nothing to a registry: not the MCP server to npm,
+        nor its image or the web app's to a container registry
+  - [ ] The quick-start web image does not carry the project version
 - [ ] **Eval.** A fixed set of questions about a corpus, answered by an agent
       with and without the tools, scored and reported.
 
@@ -236,7 +257,12 @@ transaction, with the caller's rights.
 - [ ] Semantic search with `pgvector`
 - [ ] Live updates across tabs and devices with Realtime
 - [ ] Memo version history
-- [ ] Import and export (Markdown folders, Joplin)
+- [ ] Command-line client: a second front end over the operations the MCP
+      server uses, moved to a shared package at that point; the home for
+      import, export and converting a memo to HTML or PDF
+      ([ADR 0010](docs/decisions/0010-one-library-of-operations-several-front-ends.md))
+- [ ] Import and export (Markdown folders, Joplin), in the command-line
+      client
 - [ ] Asset metadata: word counts, image dimensions, PDF page counts
 - [ ] Agent interface, writing: MCP tools to create and edit memos, tag,
       move and trash, offered only when turned on by a setting; decide

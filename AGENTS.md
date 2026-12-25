@@ -20,6 +20,17 @@ The README already says how the project is built. That is enough.
 - Work on a branch, not on `main`.
 - Conventional commit subjects: `feat(web): …`, `fix(db): …`, `docs: …`.
 
+## Versions and releases
+
+- One version for the whole project. Change it only with
+  `bun run version bump`, never by editing a manifest.
+- A notable change adds a line under Unreleased in
+  [CHANGELOG.md](CHANGELOG.md), in the same pull request.
+- Never push a tag, create a release, or delete either unless asked to in
+  so many words. A pushed tag publishes a release.
+- The procedure is [docs/releasing.md](docs/releasing.md); the `release`
+  skill in `.agents/skills` holds the rules for agents.
+
 ## This repository is public
 
 - Never commit secrets, real memo content, personal data or private

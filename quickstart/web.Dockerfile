@@ -6,6 +6,7 @@ WORKDIR /repo
 COPY package.json bun.lock bunfig.toml tsconfig.base.json ./
 COPY apps/web/package.json apps/web/package.json
 COPY packages/ui/package.json packages/ui/package.json
+COPY packages/mcp/package.json packages/mcp/package.json
 # --ignore-scripts: the postinstall step installs git hooks, and there is no
 # git checkout in here.
 RUN bun install --frozen-lockfile --ignore-scripts
