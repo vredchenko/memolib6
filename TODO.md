@@ -231,15 +231,23 @@ transaction, with the caller's rights.
   - [ ] Every tool but `read_memo` loads the whole tree with `hydrate()`;
         fine for a personal library, wasteful for a large one
   - [ ] Attachments are named, not served; the Trash is not reachable
-  - [ ] Not published. A workflow builds it as an npm package and as a
-        container image, by hand only and pushing nothing; publish both, and
-        build on each release, once versioning is in place
+  - [ ] Not published. The release workflow builds its npm package and
+        attaches it to the GitHub release; a second workflow builds its
+        container image, by hand only. Publishing to npm and pushing the
+        image are still to set up
         ([ADR 0010](docs/decisions/0010-one-library-of-operations-several-front-ends.md))
   - [ ] Not tried against the quick-start stack
-- [ ] **Versioning and releases.** There are none yet: no tags, no
-      releases, no changelog, and the packages say 0.0.0. One semantic
-      version for everything together (web app, UI library, MCP server and,
-      later, the command-line client), with a release per version.
+- [x] **Versioning and releases.** One semantic version for everything
+      together (web app, UI library, MCP server and, later, the command-line
+      client), in every manifest; `bun run version` checks and changes it. A
+      `vX.Y.Z` tag publishes a GitHub release with the CHANGELOG.md section
+      as its notes and the MCP server's npm package attached
+      ([docs/releasing.md](docs/releasing.md)).
+  - [ ] No release has been cut; the manifests say 0.0.0 and the first will
+        be 0.1.0
+  - [ ] A release pushes nothing to a registry: not the MCP server to npm,
+        nor its image or the web app's to a container registry
+  - [ ] The quick-start web image does not carry the project version
 - [ ] **Eval.** A fixed set of questions about a corpus, answered by an agent
       with and without the tools, scored and reported.
 

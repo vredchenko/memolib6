@@ -3,9 +3,16 @@
 // person goes to standard error.
 
 import { serveStdio } from "@modelcontextprotocol/server/stdio";
+import pkg from "../package.json" with { type: "json" };
 import { type Config, readConfig } from "./config";
 import { type Client, createLibrary, signIn } from "./library";
 import { createServer } from "./server";
+
+// The one thing it will say on standard output that is not the protocol.
+if (process.argv.includes("--version")) {
+  console.log(pkg.version);
+  process.exit(0);
+}
 
 let config: Config;
 try {

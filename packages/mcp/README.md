@@ -79,7 +79,9 @@ published in:
   with `-e`. To reach a stack on the same machine the container needs the
   host's network (`--network host`).
 
-The "MCP server packages" workflow builds both when started by hand.
+The release workflow builds the npm package on every pull request and
+attaches it to each GitHub release. The "MCP server image" workflow builds
+the image when started by hand. `--version` prints the project version.
 
 ## Layout
 

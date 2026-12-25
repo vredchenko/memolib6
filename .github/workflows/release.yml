@@ -1,0 +1,126 @@
+name: Release
+
+# One SemVer for the whole project (docs/releasing.md). Pushing a vX.Y.Z tag
+# checks that every manifest agrees with it, runs the unit tests, builds the
+# MCP server's npm package, checksums it and publishes a GitHub release with
+# it attached and the version's CHANGELOG.md section as its notes.
+#
+# A pull request, and a manual run, do everything but publish, so a broken
+# version check, changelog or build shows up before merge and not on the tag.
+# No `paths:` filter on purpose: a hand-kept list of the files that can break
+# a release drifts, and the job takes well under a minute.
+#
+# Nothing is pushed to a package or container registry from here yet; see
+# TODO.md.
+
+on:
+  push:
+    tags: ["v*.*.*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.5.0"
+      # --ignore-scripts: no git hooks in CI.
+      - run: bun install --frozen-lockfile --ignore-scripts
+
+      # The artefacts report the version in the manifests, bundled in. A tag
+      # that disagrees with them would publish artefacts that say otherwise.
+      - name: Check the manifests agree (and match the tag)
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            bun run version check --tag "$GITHUB_REF_NAME"
+          else
+            bun run version check
+          fi
+
+      - id: version
+        run: echo "version=$(bun scripts/version.ts)" >> "$GITHUB_OUTPUT"
+
+      # The release notes are this version's CHANGELOG.md section. On a tag a
+      # version with no entries stops here; between releases the entries so
+      # far, under Unreleased, stand in.
+      - name: Extract the release notes from CHANGELOG.md
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            bun scripts/version.ts notes --tag "$GITHUB_REF_NAME" > release-notes.md
+          else
+            bun scripts/version.ts notes > release-notes.md
+          fi
+          cat release-notes.md
+
+      - run: bun test
+
+      - name: Build the MCP server's npm package
+        working-directory: packages/mcp
+        run: |
+          bun run build
+          bun pm pack --destination ../../out
+          ls -la ../../out
+
+      # The bundle runs under Node, which is what `npx` will start it with:
+      # it must print the version it was stamped with.
+      - name: Smoke-test the bundle
+        env:
+          WANT: ${{ steps.version.outputs.version }}
+        run: |
+          got="$(node packages/mcp/dist/main.js --version)"
+          echo "memolib6-mcp --version: $got"
+          [ "$got" = "$WANT" ]
+
+      - name: Checksums
+        working-directory: out
+        run: |
+          sha256sum -- *.tgz > SHA256SUMS
+          cat SHA256SUMS
+          cp ../release-notes.md .
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release
+          path: out/*
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write # create the release and attach the files
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release
+          path: out
+
+      # --verify-tag refuses to create a tag: the pushed one must exist.
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          mv out/release-notes.md .
+          gh release create "$TAG" out/* \
+            --verify-tag \
+            --title "memolib6 $TAG" \
+            --notes-file release-notes.md

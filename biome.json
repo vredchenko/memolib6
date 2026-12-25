@@ -13,6 +13,7 @@
       "!**/dist",
       "!**/build",
       "!**/.claude",
+      "!**/.agents",
       "!**/database.types.ts",
       "!supabase/.temp",
       "!supabase/config.jsonc",

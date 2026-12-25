@@ -15,6 +15,7 @@
     },
     "apps/web": {
       "name": "@memolib6/web",
+      "version": "0.0.0",
       "dependencies": {
         "@codemirror/lang-markdown": "^6.3.0",
         "@codemirror/language": "^6.12.3",

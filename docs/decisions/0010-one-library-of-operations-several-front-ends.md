@@ -74,8 +74,8 @@ browser, a program on the user's machine, or a Supabase Edge Function.
 - **The server is distributed in two forms: an npm package and a container
   image.** Both are built from the same source. The npm package is one
   bundled file that runs under Node, so it needs neither Bun nor a clone;
-  the image carries Bun. A workflow builds both and publishes neither: it is
-  started by hand until versioning and release are in place.
+  the image carries Bun. Both are built in CI and neither is pushed to a
+  registry yet.
 
 ## Consequences
 
@@ -91,8 +91,8 @@ browser, a program on the user's machine, or a Supabase Edge Function.
 - The generated database types are imported from the web app by relative
   path. The move to a shared package is the moment to give them a home of
   their own.
-- Nothing here is versioned yet. The packaging workflow produces artefacts
-  at version 0.0.0.
+- The server carries the project's one version, like everything else in
+  the repository (docs/releasing.md).
 
 ## Revisit when
 

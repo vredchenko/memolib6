@@ -59,6 +59,7 @@ open locally, so you can also create accounts from the sign-in page, or with
 | `bun run e2e`       | Browser tests in Chromium and Firefox; needs the stack and `bun run dev` running |
 | `bun run test:mcp`  | The MCP server, run as two accounts; needs the stack with the demo seed          |
 | `bun run build`     | Production build of the web app                                                  |
+| `bun run version`   | Prints the project version; `check` and `bump` are in docs/releasing.md          |
 | `bun run storybook` | Storybook for the UI library, on <http://localhost:6601>                         |
 | `bun run test:a11y` | Runs every story in a browser with accessibility checks                          |
 
@@ -160,10 +161,24 @@ after a reset and answers 544 until it can.
   it.
 - CI must pass: lint, typecheck, unit tests and the build; the story
   accessibility checks; and the database built from scratch, with its tests,
-  the generated-types check and the MCP server's test against the stack. Browser tests are not run in CI
+  the generated-types check and the MCP server's test against the stack. The
+  release workflow also runs, without publishing: the version check, the
+  changelog and the release build. Browser tests are not run in CI
   ([ADR 0008](docs/decisions/0008-browser-tests-out-of-pull-request-ci.md)):
   run `bun run e2e` yourself before opening a pull request that touches the
   app.
+
+## Versioning and releases
+
+One [SemVer](https://semver.org/) version for the whole project, released
+together: the root `package.json` holds it and every workspace package
+carries a copy. Change it only with `bun run version bump`; CI fails if the
+manifests disagree. Pushing a `vX.Y.Z` tag publishes a GitHub release with
+the version's [CHANGELOG.md](CHANGELOG.md) section as its notes; add a line
+under Unreleased in the pull request that makes a notable change. How, and
+which number to pick: [docs/releasing.md](docs/releasing.md). Agents: never
+push a tag or create a release unless asked to (the `release` skill in
+`.agents/skills`).
 
 ## What not to commit
 

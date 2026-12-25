@@ -42,6 +42,7 @@ supabase/        config, migrations, seed data, database tests
 quickstart/      compose stack for trying the app
 tests/e2e/       browser tests
 docs/decisions/  architecture decision records
+scripts/         the version command, and creating an account
 ```
 
 ## Try it
