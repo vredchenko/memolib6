@@ -222,11 +222,17 @@ transaction, with the caller's rights.
       the committed file. Browser tests and the quick-start stack are left
       out of CI for now; see "After stage 3"
       ([ADR 0008](docs/decisions/0008-browser-tests-out-of-pull-request-ci.md)).
-- [ ] **Agent interface, read-only.** memolib6's own MCP server in
+- [x] **Agent interface, read-only.** memolib6's own MCP server in
       `packages/mcp`: a local process that signs in as a user and reaches the
       library through `supabase-js`, so the same policies apply to the agent.
-      Tools to search, read a memo, list a folder and list tags
+      Tools to search, read a memo, list a folder, list tags and list the
+      memos under a tag. CI runs it as two accounts against the stack
       ([ADR 0009](docs/decisions/0009-mcp-server-acts-as-a-user.md)).
+  - [ ] Every tool but `read_memo` loads the whole tree with `hydrate()`;
+        fine for a personal library, wasteful for a large one
+  - [ ] Attachments are named, not served; the Trash is not reachable
+  - [ ] Run from a clone with Bun; not published as a package
+  - [ ] Not tried against the quick-start stack
 - [ ] **Eval.** A fixed set of questions about a corpus, answered by an agent
       with and without the tools, scored and reported.
 

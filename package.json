@@ -24,6 +24,7 @@
     "format": "biome format --write .",
     "typecheck": "bun --filter '*' typecheck",
     "test": "bun test",
+    "test:mcp": "bun test ./packages/mcp/tests/server.integration.ts",
     "e2e": "playwright test",
     "postinstall": "lefthook install"
   },

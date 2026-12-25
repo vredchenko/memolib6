@@ -75,3 +75,9 @@ jobs:
             echo "::error file=apps/web/src/api/database.types.ts::Generated database types are out of date. Run 'bun run db:types' against a freshly reset database and commit the result."
             exit 1
           fi
+      # The MCP server, started as a process and used as two accounts, to show
+      # it reaches the database as the account it was given and no further.
+      - name: Test the MCP server against the stack
+        run: |
+          export MEMOLIB6_PUBLISHABLE_KEY="$(bunx supabase status -o env | sed -n 's/^PUBLISHABLE_KEY="\(.*\)"$/\1/p')"
+          bun run test:mcp

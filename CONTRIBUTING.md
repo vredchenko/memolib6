@@ -57,6 +57,7 @@ open locally, so you can also create accounts from the sign-in page, or with
 | `bun run typecheck` | TypeScript check of the web app and the UI library                               |
 | `bun test`          | Unit tests                                                                       |
 | `bun run e2e`       | Browser tests in Chromium and Firefox; needs the stack and `bun run dev` running |
+| `bun run test:mcp`  | The MCP server, run as two accounts; needs the stack with the demo seed          |
 | `bun run build`     | Production build of the web app                                                  |
 | `bun run storybook` | Storybook for the UI library, on <http://localhost:6601>                         |
 | `bun run test:a11y` | Runs every story in a browser with accessibility checks                          |
@@ -158,8 +159,8 @@ after a reset and answers 544 until it can.
 - One logical change per pull request. Say what changed and how you checked
   it.
 - CI must pass: lint, typecheck, unit tests and the build; the story
-  accessibility checks; and the database built from scratch, with its tests
-  and the generated-types check. Browser tests are not run in CI
+  accessibility checks; and the database built from scratch, with its tests,
+  the generated-types check and the MCP server's test against the stack. Browser tests are not run in CI
   ([ADR 0008](docs/decisions/0008-browser-tests-out-of-pull-request-ci.md)):
   run `bun run e2e` yourself before opening a pull request that touches the
   app.
