@@ -1,12 +1,12 @@
-# memolib6
+# memolib VI
 
-> Vibe coded with Claude Code.
-
-A personal knowledge base: nested folders of Markdown memos, tags, file
-attachments and a Trash. Single user, self-hosted.
+Personal knowledge base: nested folders of Markdown notes, tags, file
+attachments. Self-hosted web application deployed via docker compose or k8s.
 
 This is the sixth implementation of the same idea. The first five were built
-and abandoned. This one exists to try [Supabase](https://supabase.com) as the
+and using a different stack each time and later abandoned.
+
+This one exists to try [Supabase](https://supabase.com) as the
 whole backend: Postgres, auth, row-level security and file storage, with no
 custom API server in between.
 
