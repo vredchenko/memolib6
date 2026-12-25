@@ -1,0 +1,13 @@
+.m6-kbd {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  color: var(--text-2);
+  padding: 0.0625rem 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--surface-2);
+}
+/* On the dark theme the secondary ink is too faint against the keycap. */
+:root[data-theme="engineering"] .m6-kbd {
+  color: var(--text);
+}

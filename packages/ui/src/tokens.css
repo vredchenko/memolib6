@@ -1,0 +1,258 @@
+/* memolib — design tokens & base (issue #63)
+   ──────────────────────────────────────────────────────────────────────────
+   ONE oklch token system, three themes:
+
+     • base        — :root. The always-on foundation (the pre-#63 look). It is
+                      complete and self-sufficient; memolib renders correctly
+                      with no theme selected. Boots by default.
+     • engineering — :root[data-theme="engineering"]. "Engineered quiet":
+                      cool hue-70 neutrals, teal accent, Geist, comfortable.
+     • library     — :root[data-theme="library"]. Calm long-form reading:
+                      warm-cream hue-80 neutrals, amber accent, Inter Tight +
+                      serif, roomy.
+
+   Themes are OPTIONAL, plugin-like layers: they only re-declare the tokens
+   they change and inherit everything else from base. To add a theme, add one
+   :root[data-theme="…"] block — no component CSS needs to change, because all
+   surface styles below read these variables. Shell.tsx stamps data-theme on
+   <html>. Older names (--selected, --green, --shadow-sm/md/lg, --radius*) are
+   kept as aliases so the surface CSS stays untouched. */
+:root {
+  /* ── Neutrals — hue 80, gentle warm bias ──────────────────────────────── */
+  --bg: oklch(0.99 0.003 80);
+  --surface: oklch(0.975 0.004 80);
+  --surface-2: oklch(0.955 0.005 80);
+  --hover: oklch(0.945 0.006 80);
+  --rail: oklch(0.93 0.005 80); /* intra-group dividers, lighter than --border */
+  --border: oklch(0.92 0.005 80);
+  --border-strong: oklch(0.86 0.006 80);
+  --text: oklch(0.22 0.01 80);
+  --text-2: oklch(0.45 0.01 80);
+  --text-3: oklch(0.6 0.01 80);
+  --text-4: oklch(0.72 0.008 80);
+
+  /* ── Accent — single-hue ramp driven by --accent-h (base: blue) ───────── */
+  --accent-h: 240;
+  --accent: oklch(0.55 0.13 var(--accent-h));
+  --accent-ink: oklch(0.48 0.14 var(--accent-h));
+  --accent-soft: oklch(0.93 0.04 var(--accent-h));
+  --accent-softer: oklch(0.96 0.025 var(--accent-h));
+  --accent-ring: oklch(0.55 0.13 var(--accent-h) / 0.18);
+  --selected-bg: oklch(0.93 0.02 var(--accent-h));
+  --selected-rail: var(--accent);
+
+  /* ── Editor syntax token contract (#77) ───────────────────────────────────
+     The ONLY surface an editor source may use to colour markdown/code tokens.
+     Editors map their syntax tags to these vars; they never hardcode colours.
+     Themes own the values — these base values resolve through the general
+     themed tokens (--accent/--text-*), so every theme tracks automatically and
+     any theme may override a --syntax-* for editor-specific tints. This is what
+     lets the editors × themes matrix scale without N×M stylesheets. */
+  --syntax-heading: var(--accent);
+  --syntax-strong: var(--text);
+  --syntax-emphasis: var(--text);
+  --syntax-link: var(--accent);
+  --syntax-code: var(--text-2);
+  --syntax-meta: var(--text-3); /* markdown marks, list bullets, separators */
+  --syntax-keyword: var(--accent); /* nested fenced-code tokens below */
+  --syntax-string: var(--text-2);
+  --syntax-comment: var(--text-3);
+
+  /* ── Semantic ──────────────────────────────────────────────────────────── */
+  --danger: oklch(0.56 0.18 25); /* white text on it, and it on --bg, both pass 4.5:1 */
+  --danger-bg: oklch(0.96 0.04 25);
+  /* Text set on a solid --accent or --danger fill. */
+  --on-accent: white;
+  --on-danger: white;
+  --warn: oklch(0.7 0.13 75);
+  --warn-bg: oklch(0.96 0.05 75);
+  --ok: oklch(0.62 0.13 150);
+  --ok-bg: oklch(0.95 0.04 150);
+
+  /* ── Tag palette — neutral fallback tier (live tags use free-form oklch, #39) */
+  --tag-bg: oklch(0.955 0.005 80);
+  --tag-fg: oklch(0.4 0.01 80);
+
+  /* ── Shadows ───────────────────────────────────────────────────────────── */
+  --shadow-menu: 0 6px 16px oklch(0 0 0 / 0.08), 0 1px 3px oklch(0 0 0 / 0.05);
+  --shadow-modal: 0 24px 56px oklch(0 0 0 / 0.14), 0 4px 12px oklch(0 0 0 / 0.06);
+  --shadow-sm: 0 1px 0 oklch(0.9 0.005 80 / 0.5), 0 1px 2px oklch(0 0 0 / 0.04);
+  --shadow-md: 0 4px 12px oklch(0 0 0 / 0.06), 0 1px 2px oklch(0 0 0 / 0.04);
+  --shadow-lg: 0 12px 32px oklch(0 0 0 / 0.1), 0 2px 6px oklch(0 0 0 / 0.05);
+
+  /* ── Radius ────────────────────────────────────────────────────────────── */
+  --r-1: 4px; /* chips, kbd */
+  --r-2: 6px; /* buttons, inputs, rows */
+  --r-3: 8px; /* cards, modals */
+
+  /* ── Spacing (4px scale) ──────────────────────────────────────────────── */
+  --sp-0: 2px;
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+
+  /* ── Type ──────────────────────────────────────────────────────────────── */
+  --font-ui:
+    "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-mono:
+    "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-serif: "Source Serif 4 Variable", "Source Serif 4", "Iowan Old Style", Georgia, serif;
+  /* Type scale in rem (px→rem slice 1, #121 follow-up): no root font-size is set,
+     so 1rem = 16px and each value is the exact px equivalent — rendering is
+     unchanged at the default, but text now scales with the user's browser
+     font-size. Spacing/layout dims are still px (later slices). */
+  --fs-2xs: 0.625rem;
+  --fs-xs: 0.6875rem;
+  --fs-sm: 0.75rem;
+  --fs-md: 0.8125rem;
+  --fs-lg: 0.875rem;
+  --fs-xl: 1.0625rem;
+  --fs-2xl: 1.375rem;
+  --fs-3xl: 1.75rem;
+  --lh-tight: 1.25;
+  --lh-snug: 1.4;
+  --lh-normal: 1.55;
+  --lh-loose: 1.7;
+  --tracking-tight: -0.012em;
+  --tracking-wide: 0.08em;
+  --editor-fs: 13px;
+
+  /* ── Layout ────────────────────────────────────────────────────────────── */
+  --pane-sidebar: 260px;
+  --pane-list: 320px;
+  --row-h: 28px;
+  --row-h-tight: 24px;
+  --titlebar-h: 44px;
+  --statusbar-h: 24px;
+
+  /* ── Motion (≤150ms budget) ───────────────────────────────────────────── */
+  --t-fast: 80ms;
+  --t-normal: 140ms;
+  --ease: cubic-bezier(0.2, 0, 0.13, 1.5);
+
+  /* ── Back-compat aliases (older surface CSS names → tokens) ────────────── */
+  --selected: var(--selected-bg);
+  --selected-strong: oklch(0.88 0.04 var(--accent-h));
+  --green: var(--ok);
+  --radius: var(--r-2);
+  --radius-lg: 10px;
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+   THEME · Engineering — "the CAD viewport"  (redesign · issue #65)
+   The dim IDE / CAD model-space: a graphite field with a faint construction
+   grid, a bright ink accent lifted off the gray, square-cut geometry, and a
+   mono-structural voice (// labels, § heads, schematic # tags). Halfway to a
+   dark theme — gray, not black. Token values ported from the issue-#65 design
+   handoff (design-tokens.css); the per-element voice lives in the matching
+   THEME VOICE section further down.
+   ════════════════════════════════════════════════════════════════════════ */
+:root[data-theme="engineering"] {
+  /* graphite field — neutral gray with the faintest cool cast (hue 250) */
+  --bg: oklch(0.385 0.004 250);
+  --surface: oklch(0.425 0.004 250);
+  --surface-2: oklch(0.47 0.005 250);
+  --hover: oklch(0.495 0.006 250);
+  --rail: oklch(0.445 0.004 250);
+  --border: oklch(0.52 0.006 250);
+  --border-strong: oklch(0.61 0.008 250);
+
+  --text: oklch(0.945 0.004 250);
+  --text-2: oklch(0.8 0.005 250);
+  --text-3: oklch(0.675 0.006 250);
+  --text-4: oklch(0.585 0.006 250);
+
+  /* accent lifts off the gray — brighter, still single-hue (teal default) */
+  --accent-h: 195;
+  --accent: oklch(0.74 0.135 var(--accent-h));
+  --accent-ink: oklch(0.8 0.12 var(--accent-h));
+  --accent-soft: oklch(0.5 0.08 var(--accent-h));
+  --accent-softer: oklch(0.44 0.045 var(--accent-h));
+  --accent-ring: oklch(0.74 0.135 var(--accent-h) / 0.4);
+  /* Fills are light on this dark theme, so the text on them is dark. The red
+     is lifted to read as text on the graphite surface. */
+  --on-accent: oklch(0.2 0.02 var(--accent-h));
+  --danger: oklch(0.79 0.13 25);
+  --danger-bg: oklch(0.46 0.07 25);
+  --on-danger: oklch(0.2 0.03 25);
+  --selected-bg: oklch(0.47 0.06 var(--accent-h));
+  --selected-strong: oklch(0.53 0.075 var(--accent-h));
+  --selected-rail: var(--accent);
+
+  /* neutral tag ink lifted bright so it reads on graphite (free-form per-tag
+     colours are re-lifted by the voice section below — see #65 graft note) */
+  --tag-bg: oklch(0.47 0.005 250);
+  --tag-fg: oklch(0.82 0.01 250);
+
+  /* saved/ok + pin glyph readable on dark */
+  --ok: oklch(0.78 0.13 150);
+  --warn: oklch(0.8 0.13 75);
+
+  --row-h: 30px;
+
+  /* square-cut — construction geometry has no rounded corners */
+  --r-1: 0px;
+  --r-2: 0px;
+  --r-3: 1px;
+  --radius-lg: 1px;
+  --tracking-wide: 0.12em;
+
+  --font-ui: "Geist Variable", "Geist", "Inter Tight", system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, monospace;
+  --font-serif: "Source Serif 4 Variable", "Source Serif 4", Georgia, serif;
+
+  /* overlay-only shadows — no card shadows */
+  --shadow-sm: none;
+  --shadow-md: var(--shadow-menu);
+  --shadow-lg: var(--shadow-modal);
+
+  /* construction grid — faint light rules on the graphite field */
+  --grid: 16px;
+  --grid-major: 80px;
+  --grid-minor-ink: oklch(1 0 0 / 0.045);
+  --grid-major-ink: oklch(1 0 0 / 0.085);
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+   THEME · Library — calm long-form reading
+   Warm-cream hue-80 neutrals (higher chroma), amber accent, Inter Tight body
+   with Source Serif 4 headings, roomy density.
+   ════════════════════════════════════════════════════════════════════════ */
+:root[data-theme="library"] {
+  --bg: oklch(0.984 0.012 80);
+  --surface: oklch(0.968 0.014 80);
+  --surface-2: oklch(0.94 0.018 80);
+  --hover: oklch(0.93 0.022 80);
+  --rail: oklch(0.95 0.014 80);
+  --border: oklch(0.88 0.014 80);
+  --border-strong: oklch(0.82 0.016 80);
+  --text: oklch(0.24 0.012 80);
+  --text-2: oklch(0.45 0.012 80);
+  --text-3: oklch(0.58 0.012 80);
+  --text-4: oklch(0.7 0.01 80);
+
+  --accent-h: 75; /* amber */
+  --accent: oklch(0.56 0.13 var(--accent-h));
+  --accent-ink: oklch(0.45 0.12 var(--accent-h));
+  --accent-soft: oklch(0.94 0.05 var(--accent-h));
+  --accent-softer: oklch(0.97 0.03 var(--accent-h));
+  --accent-ring: oklch(0.6 0.13 var(--accent-h) / 0.2);
+  --selected-bg: oklch(0.93 0.05 var(--accent-h));
+  --selected-strong: oklch(0.86 0.07 var(--accent-h));
+
+  --tag-bg: oklch(0.94 0.012 80);
+  --tag-fg: oklch(0.4 0.014 80);
+
+  --row-h: 34px;
+  --sp-3: 14px;
+  --sp-4: 20px;
+
+  --font-ui: "Inter Tight Variable", "Inter Tight", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+  --font-serif: "Source Serif 4 Variable", "Source Serif 4", "Iowan Old Style", Georgia, serif;
+}

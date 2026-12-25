@@ -1,0 +1,115 @@
+/* The frame of the app: page, panes, empty states. */
+
+/* memolib6: application styles. Design tokens, themes, element defaults and
+   the component styles live in @memolib6/ui (packages/ui) and are loaded
+   before this file. What remains here is the layout of the app's own views. */
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  overflow: hidden;
+}
+
+/* App shell */
+.app {
+  display: grid;
+  grid-template-rows: var(--titlebar-h) 1fr var(--statusbar-h);
+  height: 100vh;
+  background: var(--bg);
+}
+
+/* Main grid */
+.main {
+  display: grid;
+  grid-template-columns: var(--pane-sidebar) var(--pane-list) 1fr;
+  min-height: 0;
+}
+
+.pane {
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--bg);
+}
+
+.pane:last-child {
+  border-right: 0;
+}
+
+.pane.sidebar {
+  background: var(--surface);
+}
+
+.pane-header {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.5rem 0.625rem;
+  border-bottom: 1px solid var(--border);
+  min-height: 40px;
+}
+
+.pane-header .title {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-3);
+  flex: 1;
+}
+
+.pane-body {
+  flex: 1;
+  overflow: auto;
+  min-height: 0;
+}
+
+/* Empty state */
+.empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 0.75rem;
+  color: var(--text-3);
+  text-align: center;
+  padding: 2.5rem;
+}
+
+.empty h3 {
+  margin: 0;
+  font-weight: 500;
+  color: var(--text-2);
+  font-size: 0.875rem;
+}
+
+.empty p {
+  margin: 0;
+  font-size: 0.75rem;
+  max-width: 17.5rem;
+  line-height: 1.5;
+}
+
+.empty .cta {
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.empty-mini {
+  padding: 2.5rem;
+  color: var(--text-3);
+  text-align: center;
+  font-size: 0.8125rem;
+}
+
+/* Firm, visible structure — pane seams and header rules you can read. */
+:root[data-theme="engineering"] .pane {
+  border-right-color: var(--border-strong);
+}

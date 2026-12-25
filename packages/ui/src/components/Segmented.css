@@ -1,0 +1,38 @@
+.m6-seg {
+  display: inline-flex;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--bg);
+}
+.m6-seg button {
+  padding: 0.25rem 0.625rem;
+  font-size: 0.75rem;
+  color: var(--text-2);
+  border-right: 1px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.m6-seg button:last-child {
+  border-right: 0;
+}
+.m6-seg button:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+.m6-seg button[data-state="checked"] {
+  background: var(--selected);
+  color: var(--accent-ink);
+}
+.m6-seg button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+/* The group clips its corners, so the ring is drawn inside the segment. */
+.m6-seg button:focus-visible {
+  outline-offset: -2px;
+}
+:root[data-theme="engineering"] .m6-seg button[data-state="checked"] {
+  color: var(--text);
+}

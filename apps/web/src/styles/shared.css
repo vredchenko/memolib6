@@ -1,0 +1,184 @@
+/* Pieces used by more than one view: the big-view page frame, data tables, the bulk bar, small text helpers. */
+
+/* Tags view */
+.tags-view,
+.attachments-view {
+  flex: 1;
+  overflow: auto;
+  padding: 2rem 3rem;
+}
+
+.tags-view h1,
+.attachments-view h1 {
+  font-family: var(--font-ui);
+  font-size: 1.375rem;
+  font-weight: 600;
+  margin: 0 0 0.25rem;
+  letter-spacing: -0.01em;
+}
+
+.tags-view .lede,
+.attachments-view .lede {
+  color: var(--text-3);
+  font-size: 0.8125rem;
+  margin-bottom: 1.75rem;
+}
+
+.link-btn {
+  color: var(--accent);
+  cursor: pointer;
+  padding: 0 0.25rem;
+  font-size: 0.75rem;
+  background: none;
+  border: 0;
+}
+
+.link-btn:hover {
+  text-decoration: underline;
+}
+
+.bulk-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 2rem;
+  background: var(--accent-soft);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.78125rem;
+}
+
+.bulk-bar .grow {
+  flex: 1;
+}
+
+/* Data tables */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78125rem;
+}
+
+.data-table thead th {
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.65625rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-3);
+  padding: 0.5rem 0.625rem;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 1;
+}
+
+.data-table tbody td {
+  padding: 0.5rem 0.625rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.data-table tbody tr:hover {
+  background: var(--surface-2);
+}
+
+.data-table input[type="checkbox"] {
+  accent-color: var(--accent);
+}
+
+/* Tag chip × button */
+
+/* Big views (Tags / Attachments / Trash) — use design's .bigview-* baseline,
+   but our React code currently uses .tags-view / .attachments-view at the root.
+   Provide a compat layer: same look as bigview. */
+.tags-view,
+.attachments-view,
+.trash-view {
+  flex: 1;
+  overflow: auto;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.tags-view > h1,
+.attachments-view > h1 {
+  font-family: var(--font-ui);
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0;
+  padding: 1.375rem 2rem 0.25rem;
+}
+
+.tags-view > .lede,
+.attachments-view > .lede {
+  color: var(--text-3);
+  font-size: 0.8125rem;
+  padding: 0 2rem 0.875rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Controls row above table / grid */
+.view-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding: 0.75rem 2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.view-search {
+  flex: 1;
+  min-width: 11.25rem;
+  padding: 0.3125rem 0.625rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--bg);
+  font-size: 0.78125rem;
+  outline: 0;
+}
+
+.view-search:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+/* Bulk-bar children */
+.bulk-bar .m6-btn {
+  padding: 0.25rem 0.625rem;
+  font-size: 0.75rem;
+}
+
+/* Data-table cell variants */
+.data-table td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.data-table td.muted {
+  color: var(--text-3);
+}
+
+.data-table tr.selected {
+  background: var(--selected);
+}
+
+.data-table .attach-show-more {
+  width: 100%;
+}
+
+/* Plain table padding when used inside views */
+.tags-view .data-table,
+.attachments-view .data-table,
+.tags-view + .data-table {
+  margin: 0 2rem 2.5rem;
+  width: calc(100% - 4rem);
+}
+
+/* Misc */
+.muted {
+  color: var(--text-3);
+}

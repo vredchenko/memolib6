@@ -1,0 +1,19 @@
+.m6-toast {
+  background: oklch(0.22 0.01 70);
+  color: oklch(0.97 0.005 70);
+  padding: 0.5rem 0.875rem;
+  border-radius: var(--radius);
+  font-size: 0.78125rem;
+  box-shadow: var(--shadow-lg);
+  animation: m6-toast-in 0.2s ease;
+}
+@keyframes m6-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

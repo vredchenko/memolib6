@@ -1,0 +1,41 @@
+# The single front door of the quick-start stack: serves the web app and
+# forwards the three Supabase APIs it calls, all on one origin.
+{
+	admin off
+	auto_https off
+}
+
+:8600 {
+	encode zstd gzip
+
+	# Runtime configuration for the web app. The key here is the public one:
+	# it only identifies the app, and every request is still checked against
+	# row-level security in the database.
+	handle /config.js {
+		header Content-Type "application/javascript; charset=utf-8"
+		header Cache-Control "no-store"
+		respond `window.__MEMOLIB6_CONFIG__ = { key: "{$ANON_KEY}" };`
+	}
+
+	handle_path /auth/v1/* {
+		reverse_proxy auth:9999
+	}
+
+	handle_path /rest/v1/* {
+		reverse_proxy rest:3000
+	}
+
+	handle_path /storage/v1/* {
+		reverse_proxy storage:5000 {
+			header_up X-Forwarded-Prefix /storage/v1
+		}
+	}
+
+	# Everything else is the single-page app; unknown paths get index.html so
+	# deep links work.
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+}

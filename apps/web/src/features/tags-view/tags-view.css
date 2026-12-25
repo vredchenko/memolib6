@@ -1,0 +1,230 @@
+/* Styles of the tags-view feature. */
+
+.tag-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tag-cloud .tag-big {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+.tag-cloud .tag-big:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.tag-cloud .tag-big .count {
+  font-size: 0.6875rem;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+  padding: 0.0625rem 0.375rem;
+  background: var(--surface-2);
+  border-radius: 8px;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.2s;
+}
+
+/* Tags become schematic refs: square outline, mono, leading "#". Free-form
+   per-tag colours are stored as light-mode inks (lightness ≈0.45) that vanish
+   on graphite, so each tag's lightness is re-lifted to ≈0.8 while its hue +
+   chroma identity is preserved — relative-colour syntax does this per chip, so
+   colour-coded tags stay colour-coded but read on dark. Neutral (chroma-0) tags
+   lift to a bright gray ink. See #65 README §2 ("tag/syntax inks re-lifted"). */
+:root[data-theme="engineering"] .tag-big {
+  background: transparent;
+  color: oklch(from var(--tag-fg, oklch(0.82 0.01 250)) 0.8 c h);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  letter-spacing: -0.01em;
+  border: 1px solid currentColor;
+  border-radius: 0;
+}
+
+/* Tag colours. A coloured tag carries --tag-bg, --tag-fg and --tag-icon as
+   inline custom properties (the same ones the Chip component uses). The
+   border drops to transparent so the tint reads cleanly. */
+.tag-big[style*="--tag-bg"],
+.swatch[style*="--tag-bg"] {
+  background: var(--tag-bg);
+  color: var(--tag-fg);
+  border-color: transparent;
+}
+
+/* Tag cloud big chip when selected */
+.tag-cloud .tag-big.selected {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.tag-cloud .tag-big .count {
+  font-size: 0.6875rem;
+  color: var(--text-3);
+  margin-left: 0.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Distribution bar */
+.bar-track {
+  width: 100%;
+  height: 6px;
+  background: var(--surface-2);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.bar-track .bar-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 3px;
+  transition: width 0.2s;
+}
+
+/* ── Tag form (rendered in a side Panel, #92) ──────────────────────────── */
+.tag-form-note {
+  margin: 0 0 0.75rem;
+  font-size: 0.75rem;
+  color: var(--text-3);
+}
+
+.tag-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.tag-form .field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.tag-form .field .label {
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  color: var(--text-2);
+  text-transform: uppercase;
+}
+
+.tag-form .textarea {
+  width: 100%;
+  padding: 0.5rem 0.625rem;
+  font: inherit;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  resize: vertical;
+  min-height: 3.75rem;
+}
+
+.tag-form .textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* Tag colour picker — hue slider with live chip preview (#39). */
+.tag-color-picker {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.tag-color-picker .preview {
+  min-width: 5rem;
+  justify-content: center;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+}
+
+.hue-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  height: 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  outline: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.hue-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--text);
+  cursor: grab;
+}
+
+.hue-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--text);
+  cursor: grab;
+}
+
+.hue-slider:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Table-row hue editor — compact form of the same control. */
+.hue-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-width: 8.75rem;
+}
+
+.hue-cell .swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  flex: 0 0 auto;
+}
+
+.hue-cell .hue-slider {
+  height: 8px;
+  border-radius: 4px;
+}
+
+.hue-cell .hue-slider::-webkit-slider-thumb {
+  width: 12px;
+  height: 12px;
+}
+
+.hue-cell .hue-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+}
+
+/* ── Cosmetic improvements (#49) ───────────────────────────────────────── */
+
+/* Item 2: breathing room between tag chips and the panel border. */
+.tag-cloud {
+  padding: 1rem;
+}

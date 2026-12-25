@@ -1,0 +1,32 @@
+.m6-btn {
+  padding: 0.375rem 0.875rem;
+  border-radius: var(--radius);
+  font-size: 0.78125rem;
+  font-weight: 500;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  cursor: pointer;
+}
+.m6-btn:hover {
+  background: var(--surface-2);
+}
+.m6-btn.primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+}
+.m6-btn.primary:hover {
+  background: var(--accent-ink);
+}
+.m6-btn.danger {
+  background: var(--danger);
+  color: var(--on-danger);
+  border-color: var(--danger);
+}
+.m6-btn.danger:hover {
+  background: color-mix(in oklch, var(--danger) 88%, black);
+}
+.m6-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

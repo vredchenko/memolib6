@@ -1,0 +1,78 @@
+/* Styles of the trash-view feature. */
+
+/* Trash (#69) */
+.trash-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.375rem 2rem 0.875rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.trash-head h1 {
+  font-family: var(--font-ui);
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.25rem;
+}
+
+.trash-head .lede {
+  color: var(--text-3);
+  font-size: 0.8125rem;
+  margin: 0;
+}
+
+.trash-empty {
+  color: var(--text-3);
+  font-size: 0.875rem;
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+.trash-list {
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem 0;
+}
+
+.trash-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 2rem;
+}
+
+.trash-row:hover {
+  background: var(--hover);
+}
+
+.trash-row-icon {
+  color: var(--text-3);
+  flex: none;
+}
+
+.trash-row-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.875rem;
+}
+
+.trash-row-kind {
+  font-size: 0.6875rem;
+  color: var(--text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.trash-row-when {
+  font-size: 0.75rem;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+  min-width: 5.25rem;
+  text-align: right;
+}

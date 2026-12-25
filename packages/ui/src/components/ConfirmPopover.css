@@ -1,0 +1,50 @@
+/* Non-modal confirmation. Anchored to its trigger, or centred when there is
+   none. No backdrop: the rest of the page stays usable. Sits above the menu,
+   so a confirmation opened from a menu is on top. */
+.m6-confirm {
+  z-index: 420;
+  width: 18rem;
+  max-width: calc(100vw - 1.5rem);
+  padding: 0.875rem 1rem;
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  outline: 0;
+  transform-origin: var(--radix-popover-content-transform-origin, top right);
+  animation: m6-confirm-in 120ms ease-out;
+}
+.m6-confirm.is-centered {
+  position: fixed;
+  top: 38%;
+  left: 50%;
+  translate: -50% -50%;
+}
+.m6-confirm h3 {
+  margin: 0 0 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.m6-confirm p {
+  margin: 0;
+  font-size: 0.78125rem;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+.m6-confirm-actions {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  margin-top: 0.875rem;
+}
+@keyframes m6-confirm-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
