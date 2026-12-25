@@ -1,0 +1,4 @@
+[test]
+# `bun test` collects unit specs from the workspaces only. End-to-end specs
+# under tests/e2e/ are Playwright tests and run through Playwright.
+root = "apps"

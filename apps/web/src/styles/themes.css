@@ -1,0 +1,84 @@
+/* Theme rules that restyle several features at once. A rule for one feature is in that feature's file. */
+
+/* ╔══════════════════════════════════════════════════════════════════════╗
+   ║ THEME VOICE · Engineering — "the drafting sheet"  (issue #65)         ║
+   ║                                                                       ║
+   ║ Per-element personality beyond the raw tokens above: a quadrille      ║
+   ║ construction grid on the scroll bodies, code-comment (//) section     ║
+   ║ labels, § view heads, mono editor/status type, schematic # tags,      ║
+   ║ square selection rails, and firm pane seams. All scoped to            ║
+   ║ :root[data-theme="engineering"] so base + Library stay untouched.     ║
+   ║ Selectors are mapped onto memolib's live class names (the design      ║
+   ║ handoff's names differ — see #65 README §0/§2 graft notes).           ║
+   ╚══════════════════════════════════════════════════════════════════════╝ */
+
+/* The quadrille substrate — a minor square every --grid, a heavier rule every
+   --grid-major. Lives on the scroll bodies so the sheet scrolls with content.
+   Scoped to the note-list pane body (NOT the sidebar — that stays plain index-
+   card stock), the editor scroll panes, and the big-view roots. */
+:root[data-theme="engineering"] .pane:not(.sidebar) > .pane-body,
+:root[data-theme="engineering"] .editor-pane,
+:root[data-theme="engineering"] .tags-view,
+:root[data-theme="engineering"] .attachments-view {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--grid-minor-ink) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-minor-ink) 1px, transparent 1px),
+    linear-gradient(var(--grid-major-ink) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major-ink) 1px, transparent 1px);
+  background-size:
+    var(--grid) var(--grid),
+    var(--grid) var(--grid),
+    var(--grid-major) var(--grid-major),
+    var(--grid-major) var(--grid-major);
+  background-position: -1px -1px;
+}
+
+/* Section labels become code-comment headers: "// FOLDERS", "// ALL NOTES". */
+:root[data-theme="engineering"] .tree-section > span,
+:root[data-theme="engineering"] .pane-header .title {
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+}
+
+:root[data-theme="engineering"] .tree-section > span::before,
+:root[data-theme="engineering"] .pane-header .title::before {
+  content: "// ";
+  color: var(--accent);
+  opacity: 0.8;
+}
+
+/* Big-view H1s drop the sans/serif and set in mono with a section marker. */
+:root[data-theme="engineering"] .tags-view > h1,
+:root[data-theme="engineering"] .attachments-view > h1 {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+:root[data-theme="engineering"] .tags-view > h1::before,
+:root[data-theme="engineering"] .attachments-view > h1::before {
+  content: "§ ";
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* All numerics tabular — counts line up like a spec sheet. */
+:root[data-theme="engineering"] .tree-count,
+:root[data-theme="engineering"] .note-card-meta,
+:root[data-theme="engineering"] .note-card-metaline,
+:root[data-theme="engineering"] .tag-cloud .tag-big .count,
+:root[data-theme="engineering"] .stat-value {
+  font-variant-numeric: tabular-nums;
+}
+
+:root[data-theme="engineering"] .titlebar,
+:root[data-theme="engineering"] .pane-header,
+:root[data-theme="engineering"] .editor-toolbar,
+:root[data-theme="engineering"] .editor-title-row,
+:root[data-theme="engineering"] .view-controls {
+  border-bottom-color: var(--border-strong);
+}

@@ -1,0 +1,16 @@
+/* The app's own styles, in cascade order. Tokens, themes and component styles
+   come from @memolib6/ui and are loaded before this file (see main.tsx).
+   Order matters where two files style the same element: later wins. */
+@import "./layout.css";
+@import "./shared.css";
+@import "../features/shell/shell.css";
+@import "../features/sidebar/sidebar.css";
+@import "../features/note-list/note-list.css";
+@import "../features/editor/editor.css";
+@import "../features/tags-view/tags-view.css";
+@import "../features/attachments-view/attachments-view.css";
+@import "../features/trash-view/trash-view.css";
+@import "../features/settings/settings.css";
+@import "../features/overlays/overlays.css";
+@import "../features/auth/auth.css";
+@import "./themes.css";

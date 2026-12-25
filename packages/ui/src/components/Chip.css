@@ -1,0 +1,71 @@
+.m6-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.1875rem;
+  padding: 0.0625rem 0.4375rem 0.125rem;
+  border-radius: 10px;
+  font-size: 0.6875rem;
+  background: var(--surface-2);
+  color: var(--text-2);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+/* A chip with a colour gets --tag-bg, --tag-fg and --tag-icon as inline
+   custom properties (see chipColorVars). */
+.m6-chip[style*="--tag-bg"] {
+  background: var(--tag-bg);
+  color: var(--tag-fg);
+  border-color: transparent;
+}
+.m6-chip.solid {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: transparent;
+}
+.m6-chip-x {
+  width: 12px;
+  height: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--text-3);
+  margin-left: 0.125rem;
+  margin-right: -0.1875rem;
+  opacity: 0.6;
+}
+.m6-chip-x:hover {
+  background: var(--border-strong);
+  color: var(--text);
+  opacity: 1;
+}
+.m6-chip-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.1875rem;
+  color: inherit;
+  text-decoration: none;
+}
+.m6-chip-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Engineering theme: chips become outlined mono labels with a hash. Colours
+   are stored as light-mode inks, so the lightness is lifted to read on the
+   dark surface while hue and chroma are kept. */
+:root[data-theme="engineering"] .m6-chip {
+  background: transparent;
+  color: oklch(from var(--tag-fg, oklch(0.82 0.01 250)) 0.8 c h);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  letter-spacing: -0.01em;
+  border: 1px solid currentColor;
+  border-radius: 0;
+  padding: 0 var(--sp-1);
+}
+:root[data-theme="engineering"] .m6-chip::before {
+  content: "#";
+  opacity: 0.5;
+}

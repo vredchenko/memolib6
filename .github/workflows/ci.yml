@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.5.0"
+      - run: bun install --frozen-lockfile
+      - run: bun run lint
+      - run: bun run typecheck
+      - run: bun test
+      - run: bun run build
+        env:
+          VITE_SUPABASE_URL: http://127.0.0.1:54321
+          VITE_SUPABASE_PUBLISHABLE_KEY: build-check-only
+
+  # Every story in the UI library, run in a browser with accessibility checks,
+  # once per theme. A violation fails the job.
+  ui:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.5.0"
+      - run: bun install --frozen-lockfile
+      - run: bunx playwright install --with-deps chromium
+        working-directory: packages/ui
+      - run: bun run test:a11y
+      - run: bun run test:a11y
+        env:
+          STORYBOOK_THEME: engineering
+      - run: bun run test:a11y
+        env:
+          STORYBOOK_THEME: library
+      - run: bun run storybook:build
+
+  database:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.5.0"
+      - run: bun install --frozen-lockfile
+      # Applies every migration from scratch. Storage is started as well as
+      # Postgres, because a migration creates a bucket and Storage owns those
+      # tables; the services the tests do not touch are left out.
+      - run: >-
+          bunx supabase start
+          -x studio,imgproxy,mailpit,logflare,vector,postgres-meta,edge-runtime,realtime,supavisor
+      - run: bunx supabase test db

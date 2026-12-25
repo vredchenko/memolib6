@@ -1,0 +1,11 @@
+.git
+**/node_modules
+**/dist
+.env
+.env.*
+quickstart/.env
+tests
+docs
+supabase/.temp
+supabase/.branches
+**/storybook-static

@@ -1,0 +1,138 @@
+/* Styles of the sidebar feature. */
+
+/* Tree */
+.tree {
+  padding: 0.25rem 0;
+}
+
+.tree-section {
+  padding: 0.625rem 0.75rem 0.25rem;
+  font-size: 0.625rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tree-section .add {
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.tree-section:hover .add {
+  opacity: 1;
+}
+
+.tree-row {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  height: var(--row-h);
+  padding: 0 0.625rem 0 0.25rem;
+  cursor: pointer;
+  position: relative;
+  font-size: 0.8125rem;
+  color: var(--text);
+  user-select: none;
+}
+
+.tree-row:hover {
+  background: var(--hover);
+}
+
+.tree-row.selected {
+  background: var(--selected);
+  color: var(--accent);
+}
+
+.tree-row.selected .tree-icon {
+  color: var(--accent);
+}
+
+.tree-row.drop-into {
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.tree-row.drop-before::before,
+.tree-row.drop-after::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 1px;
+}
+
+.tree-row.drop-before::before {
+  top: -1px;
+}
+
+.tree-row.drop-after::after {
+  bottom: -1px;
+}
+
+.tree-chevron {
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-3);
+  flex-shrink: 0;
+}
+
+.tree-chevron svg {
+  transition: transform 0.12s ease;
+}
+
+.tree-chevron.open svg {
+  transform: rotate(90deg);
+}
+
+.tree-icon {
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-2);
+  flex-shrink: 0;
+}
+
+.tree-label {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tree-count {
+  font-size: 0.6875rem;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.tree-row.dragging {
+  opacity: 0.4;
+}
+
+/* Inline rename input */
+.rename-input {
+  flex: 1;
+  border: 1px solid var(--accent);
+  background: var(--bg);
+  border-radius: 3px;
+  padding: 0.0625rem 0.25rem;
+  font: inherit;
+  outline: 0;
+  height: 22px;
+}
+
+.tree-icon[style*="--tag-icon"] {
+  color: var(--tag-icon);
+}

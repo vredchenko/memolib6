@@ -1,0 +1,480 @@
+/* Styles of the editor feature. */
+
+/* Tag chip */
+
+/* Editor */
+.editor-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.375rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  min-height: 40px;
+}
+
+.editor-toolbar .sep {
+  width: 1px;
+  height: 16px;
+  background: var(--border-strong);
+  margin: 0 0.25rem;
+}
+
+.editor-toolbar .grow {
+  flex: 1;
+}
+
+.editor-title-row {
+  padding: 1.5rem 3rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.editor-title-input {
+  width: 100%;
+  font-family: var(--font-ui);
+  font-size: 1.625rem;
+  font-weight: 600;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+.editor-title-input::placeholder {
+  color: var(--text-3);
+}
+
+.editor-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  font-size: 0.71875rem;
+  color: var(--text-3);
+}
+
+.editor-meta-row .label {
+  color: var(--text-3);
+}
+
+.editor-tags-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  align-items: center;
+}
+
+.editor-add-tag {
+  font-size: 0.6875rem;
+  color: var(--text-3);
+  padding: 0.0625rem 0.375rem;
+  border-radius: 10px;
+  border: 1px dashed var(--border-strong);
+  cursor: pointer;
+}
+
+.editor-add-tag:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.editor-split {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 0;
+}
+
+.editor-split.single {
+  grid-template-columns: 1fr;
+}
+
+.editor-pane {
+  overflow: auto;
+  min-height: 0;
+  position: relative;
+}
+
+.editor-pane + .editor-pane {
+  border-left: 1px solid var(--border);
+}
+
+.editor-source-loading {
+  padding: 1rem 3rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-3);
+}
+
+.editor-preview {
+  padding: 0.5rem 3rem 5rem;
+  font-family: var(--font-serif);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+.editor-preview h1,
+.editor-preview h2,
+.editor-preview h3 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 1.4em 0 0.4em;
+}
+
+.editor-preview h1 {
+  font-size: 1.7em;
+}
+
+.editor-preview h2 {
+  font-size: 1.35em;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.2em;
+}
+
+.editor-preview h3 {
+  font-size: 1.12em;
+}
+
+.editor-preview p {
+  margin: 0.6em 0;
+}
+
+.editor-preview ul,
+.editor-preview ol {
+  padding-left: 1.4em;
+  margin: 0.5em 0;
+}
+
+.editor-preview li {
+  margin: 0.2em 0;
+}
+
+.editor-preview code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-2);
+  padding: 0.0625rem 0.3125rem;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+}
+
+.editor-preview pre {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.75rem 0.875rem;
+  overflow-x: auto;
+  font-size: 0.78125rem;
+  line-height: 1.55;
+}
+
+.editor-preview pre code {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: inherit;
+}
+
+.editor-preview blockquote {
+  border-left: 3px solid var(--border-strong);
+  padding-left: 0.875rem;
+  color: var(--text-2);
+  margin: 0.6em 0;
+  font-style: italic;
+}
+
+.editor-preview a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid oklch(0.54 0.13 var(--accent-h) / 0.3);
+}
+
+.editor-preview a:hover {
+  border-bottom-color: var(--accent);
+}
+
+.editor-preview hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 1.6em 0;
+}
+
+.editor-preview table {
+  border-collapse: collapse;
+  margin: 0.6em 0;
+  font-size: 0.8125rem;
+  font-family: var(--font-ui);
+}
+
+.editor-preview th,
+.editor-preview td {
+  border: 1px solid var(--border);
+  padding: 0.25rem 0.625rem;
+  text-align: left;
+}
+
+.editor-preview th {
+  background: var(--surface-2);
+  font-weight: 600;
+}
+
+/* Editor surfaces go transparent so the sheet shows through behind the text
+   (the markdown body itself stays out of scope — #65 README §0). CodeMirror
+   keeps its own theme background. */
+:root[data-theme="engineering"] .editor-preview {
+  background: transparent;
+}
+
+/* Editor title drops to mono — a drafting heading, not a magazine headline. */
+:root[data-theme="engineering"] .editor-title-input {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+:root[data-theme="engineering"] .editor-pane + .editor-pane {
+  border-left-color: var(--border-strong);
+}
+
+/* ── Memo-editor attachments pane (#110) ──────────────────────────────────── */
+.memo-attachments {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.memo-attach-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.71875rem;
+  color: var(--text-3);
+  min-height: 22px;
+}
+
+.memo-attach-head .grow {
+  flex: 1;
+}
+
+.memo-attach-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3125rem;
+  background: transparent;
+  border: 0;
+  padding: 0.125rem 0.125rem;
+  color: var(--text-3);
+  cursor: pointer;
+  border-radius: var(--radius);
+}
+
+.memo-attach-toggle:hover {
+  color: var(--text);
+}
+
+.memo-attach-toggle .label {
+  color: inherit;
+}
+
+.memo-attach-count {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 0 0.375rem;
+  font-size: 0.65625rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.memo-attach-teaser {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.memo-attach-mini {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--surface-2);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.memo-attach-mini:hover {
+  border-color: var(--border-strong);
+}
+
+.memo-attach-mini img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.memo-attach-mini-ext {
+  font-size: 0.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-3);
+  letter-spacing: 0.04em;
+}
+
+.memo-attach-more {
+  font-size: 0.65625rem;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.memo-attach-grid {
+  display: grid;
+  gap: 0.625rem;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  /* See .attach-grid: content-sized rows keep Firefox from collapsing the
+     aspect-ratio cards to strips, while staying uniform (not ragged) at
+     non-default font sizes (#121 / #123 / third reopen). */
+  grid-auto-rows: max-content;
+  max-height: 20rem;
+  overflow-y: auto;
+  padding: 0.125rem;
+}
+
+.memo-attach-grid .attach-card.memo-attach-active {
+  box-shadow: 0 0 0 2px var(--accent);
+  border-color: var(--accent);
+}
+
+/* Hover actions on the editor attachment cards (open / detach) */
+.attach-card-actions {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  display: flex;
+  gap: 0.25rem;
+  opacity: 0;
+  transition: opacity 0.1s;
+}
+
+.attach-card-act {
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.attach-card-act:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.attach-card-act.danger:hover {
+  color: var(--danger, #c0392b);
+  border-color: var(--danger, #c0392b);
+}
+
+/* Editor-wide file-drop overlay (#110) */
+.editor-drop-host {
+  position: relative;
+}
+
+.editor-drop-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in oklch, var(--bg) 70%, transparent);
+  pointer-events: none;
+}
+
+.editor-drop-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 1.75rem 2.5rem;
+  border: 2px dashed var(--accent);
+  border-radius: var(--radius-lg, 12px);
+  background: var(--bg);
+  color: var(--accent);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* Tag adder autocomplete */
+.tag-adder {
+  position: relative;
+  display: inline-block;
+}
+
+.tag-adder input {
+  font-size: 0.6875rem;
+  padding: 0.0625rem 0.375rem;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  outline: 0;
+  background: var(--bg);
+  color: var(--text);
+  width: 6.875rem;
+}
+
+.tag-adder-list {
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 0;
+  z-index: 50;
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  padding: 0.25rem;
+  min-width: 8.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.tag-adder-item {
+  background: none;
+  border: 0;
+  padding: 0.25rem 0.375rem;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.tag-adder-item:hover {
+  background: var(--hover);
+}
+
+/* Editor add-tag chip dashed border (already in design.css but ensure visible) */
+.editor-add-tag {
+  font-size: 0.6875rem;
+  color: var(--text-3);
+  padding: 0.0625rem 0.5rem;
+  border-radius: 10px;
+  border: 1px dashed var(--border-strong);
+  background: none;
+  cursor: pointer;
+}
+
+.editor-add-tag:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}

@@ -1,0 +1,178 @@
+/* Styles of the shell feature. */
+
+/* Title bar */
+.titlebar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.375rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  user-select: none;
+  -webkit-app-region: drag;
+}
+
+.tb-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  border-radius: 5px;
+  -webkit-app-region: no-drag;
+}
+
+.tb-brand:hover {
+  background: var(--hover);
+}
+
+.tb-crumbs {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  gap: 0;
+  overflow: hidden;
+  -webkit-app-region: no-drag;
+}
+
+.tb-crumb-row {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.tb-crumb {
+  font-size: 0.75rem;
+  letter-spacing: 0.01em;
+  color: var(--text-2);
+  padding: 0.125rem 0.375rem;
+  border-radius: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 24ch;
+}
+
+.tb-crumb-link {
+  cursor: pointer;
+}
+
+.tb-crumb-link:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.tb-crumb-current {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.tb-crumb-sep {
+  color: var(--text-3);
+  flex: 0 0 auto;
+  margin: 0 0.0625rem;
+}
+
+.tb-search.search {
+  flex: 0 1 320px;
+  -webkit-app-region: no-drag;
+}
+
+.tb-actions {
+  display: flex;
+  gap: 0.25rem;
+  -webkit-app-region: no-drag;
+}
+
+/* Status bar */
+.statusbar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 0.75rem;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 0.6875rem;
+  color: var(--text-3);
+  user-select: none;
+}
+
+.statusbar .sep {
+  width: 1px;
+  height: 12px;
+  background: var(--border-strong);
+}
+
+.statusbar .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+}
+
+/* Icon button */
+
+/* Search */
+.search {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.5rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  flex: 1;
+  height: 26px;
+}
+
+.search:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+.search input {
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 0.75rem;
+}
+
+.search input::placeholder {
+  color: var(--text-3);
+}
+
+.search .m6-kbd {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  color: var(--text-3);
+  padding: 0.0625rem 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--surface-2);
+}
+
+/* `.m6-chip` (note cards / editor) carries no hash glyph of its own, so prefix one.
+   `.tag-big` already renders a Lucide <Hash>, so it is intentionally excluded. */
+
+/* Status bar reads like a build readout. */
+:root[data-theme="engineering"] .statusbar {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.statusbar .version {
+  margin-left: auto;
+  color: var(--text-3);
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.statusbar .version:hover {
+  color: var(--text-2);
+  text-decoration: underline;
+}
