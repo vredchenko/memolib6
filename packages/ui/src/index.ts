@@ -26,3 +26,5 @@ export { Slider } from "./components/Slider";
 export { TitlebarButton } from "./components/TitlebarButton";
 export { Toast } from "./components/Toast";
 export { Tooltip, TooltipProvider } from "./components/Tooltip";
+export type { ThemeId } from "./themes";
+export { THEMES } from "./themes";

@@ -186,10 +186,10 @@ transaction, with the caller's rights.
 
 ## Stage 2: presentable and feature-complete
 
-- [x] **UI library.** `packages/ui` holds the tokens, the three themes and
-      the sixteen components, each with its own prefixed CSS file and
-      stories. Storybook runs accessibility checks on every story in all three
-      themes; CI fails on a violation and publishes the Storybook to GitHub
+- [x] **UI library.** `packages/ui` holds the tokens, the themes and the
+      sixteen components, each with its own prefixed CSS file and
+      stories. Storybook runs accessibility checks on every story in every
+      theme; CI fails on a violation and publishes the Storybook to GitHub
       Pages.
   - [x] The app's own layout CSS is one file per feature, beside the
         feature's components; unused rules from v1 were dropped

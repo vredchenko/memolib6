@@ -69,3 +69,10 @@
   content: "#";
   opacity: 0.5;
 }
+
+/* Gruvbox theme: a coloured chip keeps its hue but swaps to a dark tint with a
+   light ink, so it does not glare on the dark surface. */
+:root[data-theme="gruvbox"] .m6-chip[style*="--tag-bg"] {
+  background: oklch(from var(--tag-bg) 0.37 min(c, 0.05) h);
+  color: oklch(from var(--tag-fg) 0.86 min(c, 0.08) h);
+}

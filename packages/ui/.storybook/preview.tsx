@@ -1,6 +1,6 @@
 import type { Preview } from "@storybook/react-vite";
 import { useEffect } from "react";
-import { TooltipProvider } from "../src";
+import { THEMES, TooltipProvider } from "../src";
 import "../src/fonts";
 import "../src/styles.css";
 
@@ -26,11 +26,7 @@ const preview: Preview = {
       toolbar: {
         title: "Theme",
         icon: "paintbrush",
-        items: [
-          { value: "base", title: "Base" },
-          { value: "engineering", title: "Engineering" },
-          { value: "library", title: "Library" },
-        ],
+        items: THEMES.map(({ id, label }) => ({ value: id, title: label })),
         dynamicTitle: true,
       },
     },
