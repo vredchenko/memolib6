@@ -1,6 +1,6 @@
 .m6-toast {
-  background: oklch(0.22 0.01 70);
-  color: oklch(0.97 0.005 70);
+  background: var(--toast-bg);
+  color: var(--toast-fg);
   padding: 0.5rem 0.875rem;
   border-radius: var(--radius);
   font-size: 0.78125rem;

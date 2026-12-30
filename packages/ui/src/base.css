@@ -38,12 +38,12 @@ select {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: oklch(0.85 0.005 70);
+  background: var(--scroll-thumb);
   border-radius: 8px;
   border: 2px solid var(--bg);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: oklch(0.75 0.005 70);
+  background: var(--scroll-thumb-hover);
 }
 
 /* Keyboard focus. Shown only for keyboard navigation, so pointer use looks as

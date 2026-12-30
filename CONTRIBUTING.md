@@ -135,8 +135,8 @@ Components in `packages/ui` each have a `*.stories.tsx` file. `bun run
 test:a11y` runs every story in headless Chromium and checks it with axe; a
 violation fails the run. A story's `play` function is where keyboard and
 focus behaviour is tested. The run checks one theme, the base theme unless
-`STORYBOOK_THEME` is `engineering` or `library`; CI runs all three. The first
-run needs `bunx playwright install chromium`.
+`STORYBOOK_THEME` names another from `packages/ui/src/themes.ts`; CI runs all
+of them. The first run needs `bunx playwright install chromium`.
 
 A browser run started straight after `bun run db:reset` waits in its setup
 step for up to half a minute: Storage cannot reach the database for a while

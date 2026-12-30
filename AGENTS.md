@@ -101,7 +101,8 @@ reverse-engineer.
   order in `styles/index.css` is the cascade order.
 - Colours come from tokens. Text on a solid accent or danger fill uses
   `--on-accent` or `--on-danger`, never a literal `white`.
-- Every story passes the accessibility checks in all three themes.
+- Every story passes the accessibility checks in every theme
+  (`packages/ui/src/themes.ts`).
 - No modal dialogs; use non-modal surfaces.
 - No `title`-attribute tooltips; use the tooltip component.
 - Sizes for type, spacing and containers are in `rem`. Borders, radii,

@@ -1,6 +1,6 @@
 /* memolib — design tokens & base (issue #63)
    ──────────────────────────────────────────────────────────────────────────
-   ONE oklch token system, three themes:
+   ONE token system, six themes (listed in themes.ts):
 
      • base        — :root. The always-on foundation (the pre-#63 look). It is
                       complete and self-sufficient; memolib renders correctly
@@ -10,10 +10,14 @@
      • library     — :root[data-theme="library"]. Calm long-form reading:
                       warm-cream hue-80 neutrals, amber accent, Inter Tight +
                       serif, roomy.
+     • grayscale   — :root[data-theme="grayscale"]. Black on white, no hue.
+     • pastel      — :root[data-theme="pastel"]. Mint, lavender, peach and sky
+                      fills under a deep lavender ink.
+     • gruvbox     — :root[data-theme="gruvbox"]. Dark, warm, aqua accent.
 
    Themes are OPTIONAL, plugin-like layers: they only re-declare the tokens
    they change and inherit everything else from base. To add a theme, add one
-   :root[data-theme="…"] block — no component CSS needs to change, because all
+   :root[data-theme="…"] block and an entry in themes.ts — no component CSS needs to change, because all
    surface styles below read these variables. Shell.tsx stamps data-theme on
    <html>. Older names (--selected, --green, --shadow-sm/md/lg, --radius*) are
    kept as aliases so the surface CSS stays untouched. */
@@ -33,11 +37,11 @@
 
   /* ── Accent — single-hue ramp driven by --accent-h (base: blue) ───────── */
   --accent-h: 240;
-  --accent: oklch(0.55 0.13 var(--accent-h));
-  --accent-ink: oklch(0.48 0.14 var(--accent-h));
+  --accent: oklch(0.51 0.13 var(--accent-h));
+  --accent-ink: oklch(0.45 0.14 var(--accent-h));
   --accent-soft: oklch(0.93 0.04 var(--accent-h));
   --accent-softer: oklch(0.96 0.025 var(--accent-h));
-  --accent-ring: oklch(0.55 0.13 var(--accent-h) / 0.18);
+  --accent-ring: oklch(0.51 0.13 var(--accent-h) / 0.18);
   --selected-bg: oklch(0.93 0.02 var(--accent-h));
   --selected-rail: var(--accent);
 
@@ -59,7 +63,7 @@
   --syntax-comment: var(--text-3);
 
   /* ── Semantic ──────────────────────────────────────────────────────────── */
-  --danger: oklch(0.56 0.18 25); /* white text on it, and it on --bg, both pass 4.5:1 */
+  --danger: oklch(0.54 0.18 25); /* 4.5:1 under white text, and as text on --danger-bg */
   --danger-bg: oklch(0.96 0.04 25);
   /* Text set on a solid --accent or --danger fill. */
   --on-accent: white;
@@ -79,6 +83,12 @@
   --shadow-sm: 0 1px 0 oklch(0.9 0.005 80 / 0.5), 0 1px 2px oklch(0 0 0 / 0.04);
   --shadow-md: 0 4px 12px oklch(0 0 0 / 0.06), 0 1px 2px oklch(0 0 0 / 0.04);
   --shadow-lg: 0 12px 32px oklch(0 0 0 / 0.1), 0 2px 6px oklch(0 0 0 / 0.05);
+
+  /* ── Scrollbar and toast ───────────────────────────────────────────────── */
+  --scroll-thumb: oklch(0.85 0.005 70);
+  --scroll-thumb-hover: oklch(0.75 0.005 70);
+  --toast-bg: oklch(0.22 0.01 70);
+  --toast-fg: oklch(0.97 0.005 70);
 
   /* ── Radius ────────────────────────────────────────────────────────────── */
   --r-1: 4px; /* chips, kbd */
@@ -157,30 +167,30 @@
   --bg: oklch(0.385 0.004 250);
   --surface: oklch(0.425 0.004 250);
   --surface-2: oklch(0.47 0.005 250);
-  --hover: oklch(0.495 0.006 250);
+  --hover: oklch(0.46 0.006 250);
   --rail: oklch(0.445 0.004 250);
   --border: oklch(0.52 0.006 250);
   --border-strong: oklch(0.61 0.008 250);
 
   --text: oklch(0.945 0.004 250);
-  --text-2: oklch(0.8 0.005 250);
+  --text-2: oklch(0.88 0.005 250);
   --text-3: oklch(0.675 0.006 250);
   --text-4: oklch(0.585 0.006 250);
 
   /* accent lifts off the gray — brighter, still single-hue (teal default) */
   --accent-h: 195;
-  --accent: oklch(0.74 0.135 var(--accent-h));
-  --accent-ink: oklch(0.8 0.12 var(--accent-h));
-  --accent-soft: oklch(0.5 0.08 var(--accent-h));
+  --accent: oklch(0.84 0.125 var(--accent-h));
+  --accent-ink: oklch(0.89 0.1 var(--accent-h));
+  --accent-soft: oklch(0.43 0.07 var(--accent-h));
   --accent-softer: oklch(0.44 0.045 var(--accent-h));
-  --accent-ring: oklch(0.74 0.135 var(--accent-h) / 0.4);
+  --accent-ring: oklch(0.84 0.125 var(--accent-h) / 0.4);
   /* Fills are light on this dark theme, so the text on them is dark. The red
      is lifted to read as text on the graphite surface. */
   --on-accent: oklch(0.2 0.02 var(--accent-h));
-  --danger: oklch(0.79 0.13 25);
-  --danger-bg: oklch(0.46 0.07 25);
+  --danger: oklch(0.82 0.13 25);
+  --danger-bg: oklch(0.4 0.07 25);
   --on-danger: oklch(0.2 0.03 25);
-  --selected-bg: oklch(0.47 0.06 var(--accent-h));
+  --selected-bg: oklch(0.42 0.06 var(--accent-h));
   --selected-strong: oklch(0.53 0.075 var(--accent-h));
   --selected-rail: var(--accent);
 
@@ -237,8 +247,8 @@
   --text-4: oklch(0.7 0.01 80);
 
   --accent-h: 75; /* amber */
-  --accent: oklch(0.56 0.13 var(--accent-h));
-  --accent-ink: oklch(0.45 0.12 var(--accent-h));
+  --accent: oklch(0.51 0.12 var(--accent-h));
+  --accent-ink: oklch(0.43 0.11 var(--accent-h));
   --accent-soft: oklch(0.94 0.05 var(--accent-h));
   --accent-softer: oklch(0.97 0.03 var(--accent-h));
   --accent-ring: oklch(0.6 0.13 var(--accent-h) / 0.2);
@@ -255,4 +265,142 @@
   --font-ui: "Inter Tight Variable", "Inter Tight", system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
   --font-serif: "Source Serif 4 Variable", "Source Serif 4", "Iowan Old Style", Georgia, serif;
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+   THEME · Grayscale — ink on paper
+   Black, #4b5563, #9ca3af, #d1d5db and white, with steps between them. The
+   accent is black, so emphasis comes from weight and fill, not hue. Danger,
+   warn and ok keep their colours: they carry meaning.
+   ════════════════════════════════════════════════════════════════════════ */
+:root[data-theme="grayscale"] {
+  --bg: #ffffff;
+  --surface: oklch(0.98 0.002 264);
+  --surface-2: oklch(0.96 0.003 264);
+  --hover: oklch(0.945 0.004 264);
+  --rail: oklch(0.93 0.005 264);
+  --border: oklch(0.91 0.006 264);
+  --border-strong: #d1d5db;
+  --text: oklch(0.2 0.01 264);
+  --text-2: #4b5563;
+  --text-3: oklch(0.55 0.023 264);
+  --text-4: #9ca3af;
+
+  --accent-h: 264;
+  --accent: #000000;
+  --accent-ink: #4b5563;
+  --accent-soft: #d1d5db;
+  --accent-softer: oklch(0.945 0.004 264);
+  --accent-ring: oklch(0 0 0 / 0.18);
+  --selected-bg: oklch(0.91 0.006 264);
+  --selected-strong: #d1d5db;
+
+  --danger: oklch(0.52 0.18 25);
+
+  --tag-bg: oklch(0.945 0.004 264);
+  --tag-fg: #4b5563;
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+   THEME · Pastel — mint, lavender, peach and sky
+   The four pastels (#b5ead7, #c7ceea, #ffc8a2, #a2d2ff) are fills only: none
+   is dark enough to be text. Text and solid accents use a deep ink at
+   lavender's hue.
+   ════════════════════════════════════════════════════════════════════════ */
+:root[data-theme="pastel"] {
+  --bg: oklch(0.993 0.003 277);
+  --surface: oklch(0.977 0.008 277);
+  --surface-2: oklch(0.955 0.014 277);
+  --hover: oklch(0.957 0.026 60); /* peach, thinned */
+  --rail: oklch(0.94 0.014 277);
+  --border: oklch(0.915 0.02 277);
+  --border-strong: #c7ceea;
+  --text: oklch(0.27 0.035 277);
+  --text-2: oklch(0.45 0.04 277);
+  --text-3: oklch(0.57 0.04 277);
+  --text-4: oklch(0.7 0.035 277);
+
+  --accent-h: 277;
+  --accent: oklch(0.45 0.13 var(--accent-h));
+  --accent-ink: oklch(0.39 0.13 var(--accent-h));
+  --accent-soft: #c7ceea;
+  --accent-softer: oklch(0.94 0.02 var(--accent-h));
+  --accent-ring: oklch(0.45 0.13 var(--accent-h) / 0.2);
+  --selected-bg: oklch(0.91 0.045 248); /* sky, thinned */
+  --selected-strong: #a2d2ff;
+
+  --danger: oklch(0.5 0.16 20);
+  --danger-bg: oklch(0.94 0.04 20);
+  --warn-bg: #ffc8a2;
+  --ok: oklch(0.52 0.1 168);
+  --ok-bg: #b5ead7;
+
+  --tag-bg: oklch(0.94 0.02 277);
+  --tag-fg: oklch(0.42 0.06 277);
+
+  --r-1: 6px;
+  --r-2: 8px;
+  --r-3: 12px;
+  --radius-lg: 12px;
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+   THEME · Gruvbox — the terminal
+   Background, text and syntax colours from the micro editor's gruvbox scheme;
+   the brown surface ramp and the single aqua accent from a starship prompt on
+   the same palette. The prompt's #689d6a is too dark to read as text on the
+   raised surfaces, so it colours fills and the editor's lighter aqua #8ec07c
+   is the accent.
+   ════════════════════════════════════════════════════════════════════════ */
+:root[data-theme="gruvbox"] {
+  color-scheme: dark;
+
+  --bg: #282828;
+  --surface: #32302f;
+  --surface-2: #3c3836;
+  --hover: #45403d;
+  --rail: #3c3836;
+  --border: #504945;
+  --border-strong: #665c54;
+  --text: #ebdbb2;
+  --text-2: #d5c4a1;
+  --text-3: #a89984;
+  --text-4: #928374;
+
+  --accent-h: 137;
+  --accent: #8ec07c;
+  --accent-ink: oklch(0.83 0.1 var(--accent-h));
+  --accent-soft: color-mix(in oklab, #689d6a 28%, #282828);
+  --accent-softer: color-mix(in oklab, #689d6a 14%, #282828);
+  --accent-ring: rgb(104 157 106 / 0.45);
+  --selected-bg: color-mix(in oklab, #689d6a 24%, #282828);
+  --selected-strong: color-mix(in oklab, #689d6a 45%, #282828);
+  --selected-rail: #689d6a;
+  --on-accent: #1d2021;
+
+  --syntax-heading: #fabd2f;
+  --syntax-link: #83a598;
+  --syntax-code: #d3869b;
+  --syntax-meta: #928374;
+  --syntax-keyword: #fb4934;
+  --syntax-string: #b8bb26;
+  --syntax-comment: #928374;
+
+  --danger: oklch(0.75 0.15 29); /* #fb4934, lifted to read as text */
+  --danger-bg: oklch(0.35 0.06 29);
+  --on-danger: #1d2021;
+  --warn: #fabd2f;
+  --warn-bg: oklch(0.37 0.05 80);
+  --ok: #b8bb26;
+  --ok-bg: oklch(0.36 0.05 112);
+
+  --tag-bg: #3c3836;
+  --tag-fg: #d5c4a1;
+
+  --scroll-thumb: #504945;
+  --scroll-thumb-hover: #665c54;
+  --toast-bg: #ebdbb2;
+  --toast-fg: #282828;
+
+  --font-ui: "Geist Variable", "Geist", "Inter Tight", system-ui, sans-serif;
 }

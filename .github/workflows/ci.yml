@@ -48,6 +48,15 @@ jobs:
       - run: bun run test:a11y
         env:
           STORYBOOK_THEME: library
+      - run: bun run test:a11y
+        env:
+          STORYBOOK_THEME: grayscale
+      - run: bun run test:a11y
+        env:
+          STORYBOOK_THEME: pastel
+      - run: bun run test:a11y
+        env:
+          STORYBOOK_THEME: gruvbox
       - run: bun run storybook:build
 
   database:

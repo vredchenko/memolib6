@@ -45,6 +45,45 @@ export const Colours: Story = {
   ),
 };
 
+// Every pairing of text and fill that a component uses, including the ones that
+// only appear on hover or selection, which the component stories do not show.
+const pairs = [
+  ["--text", "--bg"],
+  ["--text-2", "--bg"],
+  ["--text-2", "--surface-2"],
+  ["--text", "--hover"],
+  ["--accent", "--bg"],
+  ["--accent", "--hover"],
+  ["--accent", "--selected"],
+  ["--accent", "--accent-soft"],
+  ["--on-accent", "--accent"],
+  ["--on-accent", "--accent-ink"],
+  ["--danger", "--bg"],
+  ["--danger", "--danger-bg"],
+  ["--on-danger", "--danger"],
+  ["--toast-fg", "--toast-bg"],
+] as const;
+
+export const TextOnFills: Story = {
+  render: () => (
+    <div style={{ display: "grid", gap: "0.375rem", maxWidth: "26rem" }}>
+      {pairs.map(([ink, fill]) => (
+        <div
+          key={ink + fill}
+          style={{
+            padding: "0.5rem 0.75rem",
+            color: `var(${ink})`,
+            background: `var(${fill})`,
+            borderRadius: "var(--radius)",
+          }}
+        >
+          {ink} on {fill}
+        </div>
+      ))}
+    </div>
+  ),
+};
+
 export const Type: Story = {
   render: () => (
     <div style={{ display: "grid", gap: 12 }}>
