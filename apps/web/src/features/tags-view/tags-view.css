@@ -67,6 +67,12 @@
   border-color: transparent;
 }
 
+/* Gruvbox: the same dark tint and light ink as the Chip component. */
+:root[data-theme="gruvbox"] .tag-big[style*="--tag-bg"] {
+  background: oklch(from var(--tag-bg) 0.37 min(c, 0.05) h);
+  color: oklch(from var(--tag-fg) 0.86 min(c, 0.08) h);
+}
+
 /* Tag cloud big chip when selected */
 .tag-cloud .tag-big.selected {
   box-shadow: 0 0 0 2px var(--accent);

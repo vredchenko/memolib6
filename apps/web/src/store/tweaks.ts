@@ -1,17 +1,11 @@
+import type { ThemeId } from "@memolib6/ui";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
 /** Themes are complete looks selected as a whole, not composite traits (#63).
- *  `base` is the always-on foundation; `engineering`/`library` are optional
- *  layers that override base tokens. See packages/webui/src/styles/tokens.css. */
-export type Theme = "base" | "engineering" | "library";
+ *  The list is `THEMES` in packages/ui/src/themes.ts. */
+export type Theme = ThemeId;
 export type TagColorStrategy = "max-distance" | "random";
-
-export const THEME_LABELS: Record<Theme, string> = {
-  base: "Default",
-  engineering: "Engineering",
-  library: "Library",
-};
 
 /** CodeMirror behaviour toggles. memolib ships a single editor (ADR-022, #118),
  *  so these are flat — no per-editor namespacing. */

@@ -1,4 +1,4 @@
-import { Button, Checkbox, IconButton, Kbd, Segmented, Select, Slider } from "@memolib6/ui";
+import { Button, Checkbox, IconButton, Kbd, Segmented, Select, Slider, THEMES } from "@memolib6/ui";
 import clsx from "clsx";
 import { X } from "lucide-react";
 import { deleteAccount, signOut, useSession } from "../../api/auth";
@@ -7,7 +7,6 @@ import { navCloseSettings } from "../../app/nav";
 import {
   type EditorBehaviour,
   type TagColorStrategy,
-  THEME_LABELS,
   type Theme,
   useTweaksStore,
 } from "../../store/tweaks";
@@ -107,11 +106,8 @@ function Row({
 
 function Appearance() {
   const t = useTweaksStore();
-  // All three themes are always bundled (ADR-022, #118) — offer them all.
-  const themeOptions = (Object.keys(THEME_LABELS) as Theme[]).map((k) => ({
-    value: k,
-    label: THEME_LABELS[k],
-  }));
+  // Every theme is always bundled (ADR-022, #118) — offer them all.
+  const themeOptions = THEMES.map(({ id, label }) => ({ value: id, label }));
   return (
     <>
       <Section title="Theme">

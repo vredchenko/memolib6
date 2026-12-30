@@ -188,7 +188,7 @@
 .editor-preview a {
   color: var(--accent);
   text-decoration: none;
-  border-bottom: 1px solid oklch(0.54 0.13 var(--accent-h) / 0.3);
+  border-bottom: 1px solid color-mix(in oklab, var(--accent) 30%, transparent);
 }
 
 .editor-preview a:hover {
